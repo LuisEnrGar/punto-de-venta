@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Punto de venta</title>
+<meta name="claude:search" content="Punto de venta (POS) para tienda pequeña. Permite vender tocando productos o escaneando códigos de barras con la cámara del celular, controlar el almacén con costos y existencias, recibir avisos de productos por agotarse y ver ventas, ingresos y ganancia por producto del día. Parecido a una caja registradora o app de inventario.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef3f1;--cd:#fff;--tx:#14302b;--mu:#62766f;--pr:#0f766e;--prt:#fff;--ac:#f2a900;--ok:#15803d;--wa:#b45309;--er:#d6453d;--bd:#d5e0dc;--tk:#fffef8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1917;--cd:#152622;--tx:#e3efec;--mu:#8da39c;--pr:#2dd4bf;--prt:#06201c;--ac:#fbbf24;--ok:#4ade80;--wa:#fbbf24;--er:#f87171;--bd:#26403a;--tk:#1b2e29;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1917;--cd:#152622;--tx:#e3efec;--mu:#8da39c;--pr:#2dd4bf;--prt:#06201c;--ac:#fbbf24;--ok:#4ade80;--wa:#fbbf24;--er:#f87171;--bd:#26403a;--tk:#1b2e29;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 "Avenir Next","Segoe UI",system-ui,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--pr);color:var(--prt);display:flex;align-items:center;gap:12px;padding:10px 14px}
+header h1{font-size:18px;margin:0;flex:1}
+nav{display:flex;gap:4px}nav button{position:relative;border:0;background:transparent;color:inherit;font:inherit;font-weight:600;padding:8px 12px;border-radius:8px;cursor:pointer;opacity:.75}
+nav button.on{background:rgba(255,255,255,.2);opacity:1}
+#bd{position:absolute;top:-2px;right:-2px;background:var(--er);color:#fff;border-radius:99px;font-size:11px;min-width:18px;height:18px;line-height:18px;text-align:center}
+main{max-width:1100px;margin:0 auto;padding:14px}
+.two{display:grid;grid-template-columns:1fr 340px;gap:14px;align-items:start}
+@media(max-width:800px){.two{grid-template-columns:1fr}nav button{padding:8px 9px}header h1{font-size:16px}}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.row{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap;align-items:center}
+input,select{font:inherit;color:inherit;background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:9px 10px;min-width:0;flex:1}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--pr);outline-offset:1px}
+.b{font:inherit;font-weight:600;border:0;border-radius:8px;padding:9px 14px;background:var(--pr);color:var(--prt);cursor:pointer}
+.b.g{background:transparent;color:var(--tx);border:1px solid var(--bd)}.b.d{background:var(--er);color:#fff}.b.big{width:100%;padding:13px;font-size:16px;background:var(--ac);color:#241a00}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.pc{display:flex;flex-direction:column;gap:3px;text-align:left;background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px;cursor:pointer;font:inherit;transition:transform .08s}
+.pc:active{transform:scale(.96)}.pc.off{opacity:.45;pointer-events:none}.pc span{font-family:ui-monospace,Menlo,monospace;font-weight:700;color:var(--pr)}
+small,.mu{color:var(--mu)}.er{color:var(--er)!important;font-weight:700}.wa{color:var(--wa)!important;font-weight:700}.ok{color:var(--ok)}
+.tk{background:var(--tk);border:1px dashed var(--mu);border-radius:4px;padding:14px;font-family:ui-monospace,Menlo,monospace}
+.tk h3{margin:0 0 8px;font-family:inherit}
+.ci{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dotted var(--bd)}
+.ci small{display:block}.qt{display:flex;align-items:center;gap:4px}.qt button{width:28px;height:28px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);border-radius:6px;cursor:pointer}
+.tot{display:flex;justify-content:space-between;font-size:22px;margin:10px 0}
+.al{background:color-mix(in srgb,var(--ac) 20%,var(--cd));border:1px solid var(--ac);border-radius:10px;padding:9px 12px;margin-bottom:12px;font-size:14px}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.st div{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:10px}.st b{display:block;font-size:20px;font-family:ui-monospace,Menlo,monospace}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}th{color:var(--mu);font-weight:600}td.n,th.n{text-align:right}
+details{margin:10px 0}summary{cursor:pointer;font-weight:600;padding:6px 0}
+.sale{border-bottom:1px solid var(--bd);padding:9px 0}.sale .h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+dialog{border:1px solid var(--bd);border-radius:14px;background:var(--cd);color:var(--tx);width:min(420px,94vw);padding:16px}dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog label{display:block;font-size:13px;color:var(--mu);margin-top:8px}dialog input{width:100%}
+#scn{position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff}
+#scn video{width:100%;max-height:70vh;object-fit:cover}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;display:flex;flex-direction:column;gap:6px;width:min(92vw,420px)}
+#toast div{background:var(--tx);color:var(--bg);padding:10px 14px;border-radius:10px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.3)}#toast .er{background:var(--er);color:#fff}#toast .wa{background:var(--ac);color:#241a00}
+body{background:radial-gradient(circle at 8% 0,color-mix(in srgb,#a78bfa 30%,var(--bg)),transparent 42%),radial-gradient(circle at 100% 15%,color-mix(in srgb,#fb923c 26%,var(--bg)),transparent 38%),radial-gradient(circle at 50% 100%,color-mix(in srgb,#2dd4bf 22%,var(--bg)),transparent 40%),var(--bg);background-attachment:fixed}
+header{background:linear-gradient(110deg,#6d28d9,#db2777 55%,#f97316);color:#fff;flex-wrap:wrap;box-shadow:0 4px 18px rgba(109,40,217,.35)}
+header h1{font-size:20px;white-space:nowrap}
+nav button{opacity:1;background:rgba(255,255,255,.18);border-radius:99px;padding:8px 14px;transition:transform .12s,background .12s}
+nav button:hover{transform:translateY(-1px);background:rgba(255,255,255,.32)}
+nav button.on{background:#fff;color:#6d28d9;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.gb{border:0;border-radius:99px;background:#facc15;color:#3b2a00;font:inherit;font-weight:700;padding:8px 14px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.b{background:#6d28d9;color:#fff;border-radius:10px;box-shadow:0 3px 0 rgba(0,0,0,.2);transition:transform .08s,box-shadow .08s,filter .12s}
+.b:hover{filter:brightness(1.1)}.b:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.b.g{background:var(--cd);color:var(--tx);border:1px solid var(--bd);box-shadow:0 3px 0 var(--bd)}
+.b[data-a=pay]{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;font-size:18px;padding:15px}
+.b[data-a=save],.b[data-a=gclose]{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;border:0}
+#cam,#acam,#fcam{background:linear-gradient(135deg,#0891b2,#2563eb);color:#fff;border:0}
+.b[data-a=new]{background:linear-gradient(135deg,#db2777,#f43f5e);color:#fff;border:0}
+.b[data-a=free]{background:linear-gradient(135deg,#f97316,#f59e0b);color:#fff;border:0}
+.b[data-a=edit]{background:#2563eb;color:#fff;border:0}
+.b[data-a=del],.b[data-a=anular]{background:#dc2626;color:#fff;border:0}
+#avw{background:linear-gradient(135deg,#0d9488,#14b8a6);color:#fff;border:0}
+input,select{border:2px solid color-mix(in srgb,#7c3aed 22%,var(--bd));border-radius:10px}
+input:focus,select:focus{border-color:#7c3aed;box-shadow:0 0 0 4px color-mix(in srgb,#7c3aed 22%,transparent);outline:0}
+#q{font-size:16px}
+.pc{border-top:5px solid var(--c,#7c3aed);border-radius:14px;box-shadow:0 3px 10px rgba(60,20,110,.1);transition:transform .12s,box-shadow .12s}
+.pc:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(60,20,110,.2)}.pc:active{transform:scale(.96)}
+.pc span{color:var(--c,#7c3aed);font-size:17px}
+.gr .pc:nth-child(6n+1){--c:#7c3aed}.gr .pc:nth-child(6n+2){--c:#2563eb}.gr .pc:nth-child(6n+3){--c:#0d9488}.gr .pc:nth-child(6n+4){--c:#ea580c}.gr .pc:nth-child(6n+5){--c:#db2777}.gr .pc:nth-child(6n){--c:#65a30d}
+.tk{border:2px dashed #db2777;border-radius:14px;box-shadow:0 6px 18px rgba(219,39,119,.15)}
+.tk h3{color:#db2777;font-size:18px}
+.tot b{color:#16a34a;font-size:26px}
+.st div{color:#fff;border:0;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,.15);font-weight:600;text-shadow:0 1px 1px rgba(0,0,0,.15)}
+.st div b{color:#fff!important}
+.st div:nth-child(7n+1){background:linear-gradient(135deg,#7c3aed,#a78bfa)}.st div:nth-child(7n+2){background:linear-gradient(135deg,#2563eb,#38bdf8)}.st div:nth-child(7n+3){background:linear-gradient(135deg,#0d9488,#34d399)}.st div:nth-child(7n+4){background:linear-gradient(135deg,#15803d,#4ade80)}.st div:nth-child(7n+5){background:linear-gradient(135deg,#db2777,#fb7185)}.st div:nth-child(7n+6){background:linear-gradient(135deg,#ea580c,#f59e0b)}.st div:nth-child(7n){background:linear-gradient(135deg,#dc2626,#f97316)}
+th{background:color-mix(in srgb,#7c3aed 14%,var(--cd));color:var(--tx)}
+tr:hover td{background:color-mix(in srgb,#7c3aed 7%,transparent)}
+summary{color:#7c3aed}
+details.card{border-left:6px solid #f97316}
+.card{border-radius:16px;box-shadow:0 4px 14px rgba(60,20,110,.08)}
+.al{background:linear-gradient(90deg,#f97316,#ef4444);color:#fff;border:0;border-radius:12px;font-weight:600}
+.sale{border-left:5px solid #14b8a6;padding-left:10px}
+dialog{border-radius:18px;border-top:6px solid #db2777}dialog small{display:block;margin-top:4px}
+#tp{max-width:1100px;margin:0 auto;padding:12px 14px 0}
+.tip{display:flex;gap:12px;align-items:center;background:linear-gradient(120deg,#fde68a,#fbcfe8);color:#3b1d4a;border-radius:14px;padding:12px 14px;box-shadow:0 4px 12px rgba(219,39,119,.2)}
+.tip div{flex:1}.tip p{margin:4px 0 0;font-size:14px}
+.tip button{border:0;background:#3b1d4a;color:#fff;border-radius:99px;padding:7px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+@media(max-width:600px){.tip{flex-wrap:wrap}}
+.gs{border-radius:12px;padding:10px 14px;margin:10px 0;color:#fff}.gs ol{margin:6px 0 0;padding-left:20px}.gs li{margin:3px 0}
+#toast div{font-size:15px}
+#toast div.er{background:#b91c1c;color:#fff!important;border:2px solid #fecaca}
+#toast div.er::before{content:"⚠️ "}
+#toast div.wa{background:#fbbf24;color:#1f1300!important;border:2px solid #92400e}
+#toast div.wa::before{content:"🔔 "}
+.gr p{grid-column:1/-1}
+.b:disabled{opacity:.4;pointer-events:none}
+.b[data-a=wadd]{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;border:0}
+.b[data-a=pretry]{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;border:0}
+</style></head><body>
+<header><h1>🧾 Punto de venta</h1><nav><button data-t="venta" title="Cobrar a un cliente">🛒 Venta</button><button data-t="alm" title="Productos, costos y existencias">📦 Almacén<span id="bd" hidden></span></button><button data-t="hoy" title="Ventas y ganancias del día">📊 Hoy</button></nav><button class="gb" data-a="guide" title="Aprende a usar el sistema paso a paso">💡 Guía</button></header><div id="tp"></div>
+<main id="v"></main>
+<dialog id="dlg"><h3 id="dt" style="margin:0 0 4px"></h3>
+<label>Código de barras</label><div class="row" style="margin:0"><input id="fc1" placeholder="Escanea o escribe"><button class="b g" id="fcam" title="Escanear con la cámara">📷</button></div><small class="mu">Escríbelo o escánealo. Es opcional, pero con él cobras más rápido.</small>
+<label>Nombre</label><input id="fn1"><label>¿Cómo se vende?</label><select id="fun" style="width:100%"><option value="pz">Por pieza (con o sin código)</option><option value="kg">Por peso: kilos o gramos (verdura, fruta, queso, croquetas…)</option></select><small id="fuh" class="mu"></small>
+<div class="row" style="margin:0"><div style="flex:1"><label>Categoría (opcional)</label><input id="fca" list="dlc" placeholder="Ej. Bebidas"></div><div style="flex:1"><label>Marca (opcional)</label><input id="fbr" list="dlb" placeholder="Ej. Coca-Cola"></div></div><datalist id="dlc"></datalist><datalist id="dlb"></datalist>
+<div class="row" style="margin:0"><div style="flex:1"><label id="lco">Costo</label><input id="fco" type="number" inputmode="decimal" min="0"></div><div style="flex:1"><label id="lpr">Precio de venta</label><input id="fpr" type="number" inputmode="decimal" min="0"></div></div><small class="mu">Costo: lo que pagaste. Precio: a cuánto lo vendes. La diferencia es tu ganancia.</small>
+<div class="row" style="margin:0"><div style="flex:1"><label id="lst">Existencias</label><input id="fst" type="number" inputmode="numeric" min="0"></div><div style="flex:1"><label>Avisar cuando queden</label><input id="fmi" type="number" inputmode="numeric" min="0"></div></div><small class="mu">Cuando las existencias lleguen a ese número, te avisamos que se está acabando.</small>
+<p id="fe" class="er" hidden></p>
+<div class="row" style="margin-top:14px;justify-content:flex-end"><button class="b g" data-a="close">Cancelar</button><button class="b" data-a="save">Guardar producto</button></div></dialog>
+<dialog id="pd"><h3 style="margin:0 0 4px">📷 Activa el permiso de la cámara</h3>
+<p id="pm" class="er" style="margin:4px 0"></p>
+<p id="pf" class="mu" hidden style="margin:4px 0"><b>Importante:</b> estás viendo esta página dentro de otra app o ventana, y eso puede bloquear la cámara aunque el permiso esté activo. Abre el enlace directamente en Chrome (Android) o Safari (iPhone).</p>
+<div class="gs" style="background:linear-gradient(135deg,#16a34a,#65a30d)"><b>🤖 Android (Chrome)</b><ol><li>Toca el ícono a la izquierda de la dirección (candado o ajustes).</li><li>Entra a Permisos y cambia Cámara a “Permitir”.</li><li>Regresa aquí y toca Reintentar.</li></ol><small style="color:#fff">Si no aparece: Ajustes del teléfono → Apps → Chrome → Permisos → Cámara → Permitir solo mientras se usa la app.</small></div>
+<div class="gs" style="background:linear-gradient(135deg,#2563eb,#7c3aed)"><b>🍎 iPhone (Safari)</b><ol><li>Toca “aA” en la barra de dirección.</li><li>Entra a Ajustes del sitio web → Cámara → Permitir.</li><li>Regresa aquí y toca Reintentar.</li></ol></div>
+<p class="mu" style="margin:4px 0">Mientras tanto puedes escribir el código a mano o usar un lector USB o Bluetooth.</p>
+<div class="row" style="justify-content:flex-end"><button class="b g" data-a="pclose">Cerrar</button><button class="b" data-a="pretry">🔄 Reintentar</button></div></dialog>
+<dialog id="wd"><h3 id="wt" style="margin:0"></h3><p id="wpp" class="mu" style="margin:2px 0 8px"></p>
+<div class="gs" style="background:linear-gradient(135deg,#0891b2,#2563eb);margin:0 0 10px;font-size:14px"><b>💡 Cómo funciona</b><br>Escribe lo que pide el cliente: el <b>peso</b> (“dame ¼ kg”) o el <b>dinero</b> (“dame $10 de esto”). Un campo calcula el otro solo. <span id="wex"></span></div>
+<b>Atajos de peso</b><div class="row"><button class="b g" data-a="wkg" data-v="0.25">¼ kg</button><button class="b g" data-a="wkg" data-v="0.5">½ kg</button><button class="b g" data-a="wkg" data-v="0.75">¾ kg</button><button class="b g" data-a="wkg" data-v="1">1 kg</button><button class="b g" data-a="wkg" data-v="2">2 kg</button></div>
+<b>Atajos de dinero</b><div class="row"><button class="b g" data-a="wmoney" data-v="10">$10</button><button class="b g" data-a="wmoney" data-v="20">$20</button><button class="b g" data-a="wmoney" data-v="50">$50</button><button class="b g" data-a="wmoney" data-v="100">$100</button></div>
+<div class="row"><div style="flex:1"><label>Peso</label><div class="row" style="margin:0"><input id="wk" type="number" inputmode="decimal" placeholder="0"><select id="wu" style="flex:0 0 auto"><option value="1">kg</option><option value="0.001">g</option></select></div></div><div style="flex:1"><label>Monto ($)</label><input id="wm" type="number" inputmode="decimal" placeholder="0.00"></div></div>
+<p id="wsum" style="font-weight:700;margin:6px 0"></p>
+<div class="row" style="justify-content:flex-end"><button class="b g" data-a="wclose">Cancelar</button><button class="b" data-a="wadd" id="wad">Agregar al ticket</button></div></dialog>
+<dialog id="gd"><h3 style="margin:0 0 4px">💡 Guía rápida</h3><p class="mu" style="margin:0">Todo lo que puedes hacer, paso a paso.</p>
+<div class="gs" style="background:linear-gradient(135deg,#16a34a,#65a30d)"><b>🛒 Venta</b><ol><li>Toca un producto, o escribe o escanea su código y presiona Enter.</li><li>Cambia cantidades con + y −, o quita con ✕.</li><li>Escribe el efectivo recibido para ver el cambio.</li><li>Toca Cobrar: se descuenta del almacén y se guarda la venta.</li></ol></div>
+<div class="gs" style="background:linear-gradient(135deg,#2563eb,#7c3aed)"><b>📦 Almacén</b><ol><li>“Nuevo producto” registra nombre, costo, precio y existencias. Categoría y marca son opcionales.</li><li>Pon en “Avisar cuando queden” el número mínimo que quieres tener.</li><li>Naranja significa por agotarse; rojo, agotado.</li><li>Cambia entre catálogo y tabla con el botón turquesa.</li></ol></div>
+<div class="gs" style="background:linear-gradient(135deg,#ea580c,#db2777)"><b>📊 Hoy</b><ol><li>Arriba ves lo vendido y tu ganancia del día.</li><li>Abre “Ganancia por producto” para ver cuáles te dejan más.</li><li>¿Te equivocaste? Toca Anular y las existencias regresan.</li><li>Cambia la fecha para revisar otros días.</li></ol></div>
+<div class="gs" style="background:linear-gradient(135deg,#0d9488,#65a30d)"><b>⚖️ Productos por peso (verdura, fruta, queso, croquetas…)</b><ol><li>Al crear el producto elige “Por peso” y escribe el precio de 1 kilo y cuántos kilos tienes.</li><li>Al venderlo se abre una ventana: escribe el peso o el monto (“dame $10”) y el otro se calcula solo.</li><li>Ejemplo: croquetas a $40 el kilo: $10 son ¼ kg y ½ kg cuesta $20.</li><li>El almacén baja en kilos y te avisa cuando quedan pocos.</li></ol></div>
+<div class="gs" style="background:linear-gradient(135deg,#0891b2,#2563eb)"><b>📷 Código de barras</b><ol><li>En el celular, toca Escanear y apunta la cámara al código.</li><li>También puedes escribirlo a mano o usar un lector USB o Bluetooth.</li><li>En Almacén, un código ya registrado suma +1; uno nuevo abre el formulario.</li><li>¿La cámara no abre? <button class="b" data-a="camperm" style="padding:4px 10px">Activar permiso de cámara</button></li></ol></div>
+<div class="row" style="justify-content:flex-end"><button class="b g" data-a="showtips">Mostrar consejos</button><button class="b" data-a="gclose">¡Listo!</button></div></dialog>
+<div id="scn" hidden><video id="vid" playsinline muted></video><p>Apunta al código de barras</p><button class="b" id="sx">Cerrar cámara</button></div>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+let P=[],S=[],cart=[],tab='venta',editId=null,scanTarget=null;
+const day=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let D=day(Date.now());
+let AV='cat',AC='',AB='',VC='',HT={};try{HT=JSON.parse(localStorage.getItem('pv_t')||'{}')}catch(e){}
+const TIPS={venta:['🛒','Así se cobra','Toca un producto (o escribe o escanea su código y presiona Enter) para agregarlo al ticket. Cambia cantidades con + y −, escribe el efectivo recibido para ver el cambio y toca Cobrar. Los productos con ⚖️ se venden por peso: te preguntará cuánto lleva el cliente (kilos o pesos). ¿Algo que no está en el almacén? Usa “Venta libre”.'],alm:['📦','Así se maneja el almacén','Con “Nuevo producto” registras uno (categoría y marca son opcionales). Escribe un código y Enter para sumar existencias, o usa la cámara. Naranja es por agotarse y rojo es agotado. Cambia entre catálogo y tabla con el botón turquesa.'],hoy:['📊','Así se leen tus números','Arriba ves lo vendido y la ganancia del día. Abre “Ganancia por producto” para ver qué te deja más. Si te equivocaste en una venta, toca Anular y las existencias regresan solas. Cambia la fecha para ver otros días.']};
+function tipDraw(){const t=TIPS[tab];$('#tp').innerHTML=HT[tab]?'':`<div class="tip"><span style="font-size:30px">${t[0]}</span><div><b>${t[1]}</b><p>${t[2]}</p></div><button data-a="hidetip" title="Ocultar este consejo">Entendido ✕</button></div>`}
+const uniq=k=>[...new Set(P.map(p=>p[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
+const m=n=>'$'+(+n||0).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+try{P=JSON.parse(localStorage.getItem('pv_p')||'[]');S=JSON.parse(localStorage.getItem('pv_s')||'[]')}catch(e){}
+function save(){try{localStorage.setItem('pv_p',JSON.stringify(P));localStorage.setItem('pv_s',JSON.stringify(S))}catch(e){}}
+function toast(t,c){const d=document.createElement('div');d.textContent=t;if(c)d.className=c;$('#toast').appendChild(d);setTimeout(()=>d.remove(),c?4500:2200)}
+const low=()=>P.filter(p=>p.stock<=p.min);
+const byCode=c=>P.find(p=>p.code&&p.code===c);
+const total=()=>cart.reduce((a,c)=>a+lt(c),0);
+const sc=p=>p.stock<=0?'er':p.stock<=p.min?'wa':'';
+
+function render(){
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+ const n=low().length;$('#bd').textContent=n;$('#bd').hidden=!n;
+ ({venta:vVenta,alm:vAlm,hoy:vHoy})[tab]();tipDraw();
+}
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;render()}};
+
+/* ---------- VENTA ---------- */
+function vVenta(){
+ $('#v').innerHTML=`<div id="al"></div><div class="two"><section><div class="row"><input id="q" placeholder="Buscar nombre o escanear código…" autocomplete="off"><select id="vc" style="flex:0 0 auto"></select><button class="b" id="cam" title="Abre la cámara para leer el código de barras">📷 Escanear</button></div><div id="gr" class="gr"></div>
+ <details class="card"><summary>Venta libre (producto fuera del almacén)</summary><div class="row"><input id="fn" placeholder="Concepto"><input id="fp" type="number" inputmode="decimal" placeholder="Precio"><input id="fc" type="number" inputmode="decimal" placeholder="Costo (opcional)"><button class="b" data-a="free">Agregar</button></div></details></section>
+ <aside class="tk"><h3>🧾 Venta actual</h3><div id="ct"></div></aside></div>`;
+ $('#vc').innerHTML='<option value="">Todas las categorías</option>'+uniq('cat').map(x=>`<option ${x===VC?'selected':''}>${esc(x)}</option>`).join('');$('#vc').hidden=!uniq('cat').length;$('#vc').onchange=e=>{VC=e.target.value;drawGr()};drawAl();drawGr();drawCt();
+ const q=$('#q');q.oninput=drawGr;
+ q.onkeydown=e=>{if(e.key!=='Enter')return;const v=q.value.trim();if(!v)return;const f=flt();const p=byCode(v)||(f.length===1?f[0]:null);if(p){addCart(p.id);q.value='';drawGr()}else toast('No encontré ese producto','er')};
+ $('#cam').onclick=()=>scan(c=>{const p=byCode(c);p?addCart(p.id):toast('Código '+c+' no está en el almacén','er')},true);
+}
+function drawAl(){const el=$('#al');if(!el)return;const l=low();el.innerHTML=l.length?`<div class="al"><b>Por agotarse:</b> ${l.map(p=>`${esc(p.name)} (${p.stock<=0?'agotado':fs(p)+' restantes'})`).join(', ')}</div>`:''}
+function flt(){const t=($('#q')?.value||'').toLowerCase().trim();return P.filter(p=>(!VC||p.cat===VC)&&(!t||p.name.toLowerCase().includes(t)||(p.code||'').includes(t)))}
+function drawGr(){const f=flt();$('#gr').innerHTML=f.length?f.map(p=>`<button class="pc ${p.stock<=0?'off':''}" data-a="add" data-id="${p.id}"><b>${esc(p.name)}</b><span>${m(p.price)}${p.unit==='kg'?' /kg':''}</span><small class="${sc(p)}">${p.stock<=0?'Agotado':fs(p)+' en stock'}</small>${p.unit==='kg'?'<small>⚖️ Por peso</small>':''}</button>`).join(''):`<p class="mu">${P.length?'Sin resultados.':'Aún no hay productos. Ve a Almacén para agregarlos o escanearlos.'}</p>`}
+function drawCt(){
+ const t=total();
+ $('#ct').innerHTML=cart.length?cart.map((c,i)=>`<div class="ci"><div><b>${esc(c.name)}</b><small>${m(c.price)}${c.unit==='kg'?' por kg':' c/u'}</small></div><div class="qt"><button data-a="dec" data-i="${i}">−</button><span>${c.unit==='kg'?fq(c.qty)+' kg':c.qty}</span><button data-a="inc" data-i="${i}">+</button><button data-a="rm" data-i="${i}">✕</button></div><b>${m(lt(c))}</b></div>`).join('')+`<div class="tot"><span>Total</span><b>${m(t)}</b></div><div class="row"><input id="rc" type="number" inputmode="decimal" placeholder="Efectivo recibido"><b id="cb"></b></div><button class="b big" data-a="pay" title="Registra la venta y descuenta del almacén">💰 Cobrar</button>`:'<p class="mu">Toca un producto o escanea un código para empezar la venta.</p>';
+ const rc=$('#rc');if(rc)rc.oninput=()=>{const r=+rc.value;$('#cb').textContent=r?(r>=t?'Cambio '+m(r-t):'Faltan '+m(t-r)):''};
+}
+function addCart(id){
+ const p=P.find(x=>x.id===id);if(!p)return;if(p.unit==='kg'){openW(p);return}const c=cart.find(x=>x.pid===id);
+ if((c?c.qty:0)+1>p.stock){toast('No hay más existencias de '+p.name,'er');return}
+ c?c.qty++:cart.push({pid:id,name:p.name,price:p.price,cost:p.cost,qty:1});
+ navigator.vibrate&&navigator.vibrate(30);drawCt();
+}
+function pay(){
+ if(!cart.length)return;
+ for(const c of cart){if(c.pid){const p=P.find(x=>x.id===c.pid);if(!p||c.qty>p.stock+1e-9){toast('Existencias insuficientes: '+c.name,'er');return}}}
+ const warn=[];
+ cart.forEach(c=>{if(c.pid){const p=P.find(x=>x.id===c.pid);p.stock=r3(p.stock-c.qty);if(p.stock<=p.min)warn.push(p)}});
+ const t=total(),cost=cart.reduce((a,c)=>a+c.cost*c.qty,0);
+ S.push({id:uid(),ts:Date.now(),items:cart.map(c=>({pid:c.pid,name:c.name,qty:c.qty,price:c.price,cost:c.cost,unit:c.unit})),total:t,profit:t-cost});
+ save();cart=[];toast('Venta registrada: '+m(t));
+ warn.forEach(p=>toast(p.stock<=0?p.name+' se agotó':'Quedan '+fs(p)+' de '+p.name,'wa'));
+ render();
+}
+
+/* ---------- ALMACÉN ---------- */
+function vAlm(){
+ const u=P.reduce((a,p)=>a+p.stock,0),inv=P.reduce((a,p)=>a+p.stock*p.cost,0),val=P.reduce((a,p)=>a+p.stock*p.price,0);
+ const out=P.filter(p=>p.stock<=0).length,lw=P.filter(p=>p.stock>0&&p.stock<=p.min).length;
+ $('#v').innerHTML=`<div class="st"><div>Productos<b>${P.length}</b></div><div>Unidades (y kilos)<b>${r3(u)}</b></div><div>Invertido (costo)<b>${m(inv)}</b></div><div>Valor de venta<b>${m(val)}</b></div><div>Ganancia potencial<b>${m(val-inv)}</b></div><div>Sin inventario<b class="${out?'er':''}">${out}</b></div><div>Por agotarse<b class="${lw?'wa':''}">${lw}</b></div></div>
+ <div class="row"><input id="aq" placeholder="Buscar en el almacén…"><select id="af" style="flex:0 0 auto"><option value="">Todos</option><option value="out">Sin inventario</option><option value="low">Por agotarse</option></select><select id="ac" style="flex:0 0 auto"></select><select id="ab" style="flex:0 0 auto"></select><button class="b g" id="avw">${AV==='cat'?'Ver como tabla':'Ver catálogo'}</button><button class="b" data-a="new" title="Registrar un producto nuevo">➕ Nuevo producto</button><input id="mc" placeholder="Escribir código y Enter" inputmode="numeric" autocomplete="off"><button class="b g" id="acam">📷 Escanear y agregar</button></div>
+ <div class="card tw" id="tb"></div>`;
+ fillSel();$('#aq').oninput=drawTb;$('#af').onchange=drawTb;$('#ac').onchange=e=>{AC=e.target.value;drawTb()};$('#ab').onchange=e=>{AB=e.target.value;drawTb()};$('#avw').onclick=()=>{AV=AV==='cat'?'tab':'cat';$('#avw').textContent=AV==='cat'?'Ver como tabla':'Ver catálogo';drawTb()};
+ $('#mc').onkeydown=e=>{if(e.key!=='Enter')return;const c=e.target.value.trim();if(!c)return;e.target.value='';const p=byCode(c);if(p){p.stock++;save();toast(p.name+': +1 (ahora '+p.stock+')');render()}else openDlg(null,c)};
+ $('#acam').onclick=()=>scan(c=>{const p=byCode(c);if(p){p.stock++;save();toast(p.name+': +1 (ahora '+p.stock+')');render()}else{openDlg(null,c)}},false);
+ drawTb();
+}
+function fillSel(){const o=(k,v,l)=>'<option value="">'+l+'</option>'+uniq(k).map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');$('#ac').innerHTML=o('cat',AC,'Todas las categorías');$('#ab').innerHTML=o('brand',AB,'Todas las marcas');$('#ac').hidden=!uniq('cat').length;$('#ab').hidden=!uniq('brand').length}
+function catHtml(L){
+ const g={};L.forEach(p=>{const c=p.cat||'Sin categoría',b=p.brand||'';((g[c]=g[c]||{})[b]=g[c][b]||[]).push(p)});
+ return Object.keys(g).sort((a,b)=>a==='Sin categoría'?1:b==='Sin categoría'?-1:a.localeCompare(b,'es')).map(c=>{const all=Object.values(g[c]).flat();
+  return `<details open><summary>${esc(c)} <small>· ${all.length} producto${all.length>1?'s':''} · ${all.reduce((a,p)=>a+p.stock,0)} unidades · ${m(all.reduce((a,p)=>a+p.stock*p.cost,0))} a costo</small></summary>`+Object.keys(g[c]).sort((a,b)=>a===''?1:b===''?-1:a.localeCompare(b,'es')).map(b=>`${b?`<p class="mu" style="margin:8px 0 4px"><b>${esc(b)}</b></p>`:''}<div class="gr">${g[c][b].map(p=>`<div class="pc" style="cursor:default"><b>${esc(p.name)}</b><span>${m(p.price)}${p.unit==='kg'?' /kg':''}</span><small>Costo ${m(p.cost)}${p.unit==='kg'?' /kg':''}</small><small class="${sc(p)}">${p.stock<=0?'Agotado':fs(p)+' en stock'}</small>${p.unit==='kg'?'<small>⚖️ Por peso</small>':''}<button class="b g" data-a="edit" data-id="${p.id}" style="padding:5px 8px;margin-top:4px">Editar</button></div>`).join('')}</div>`).join('')+'</details>'}).join('')}
+function drawTb(){
+ const t=$('#aq').value.toLowerCase().trim(),f=$('#af').value;
+ const L=P.filter(p=>(!t||p.name.toLowerCase().includes(t)||(p.code||'').includes(t))&&(!f||(f==='out'?p.stock<=0:p.stock<=p.min))&&(!AC||p.cat===AC)&&(!AB||p.brand===AB));
+ $('#tb').innerHTML=AV==='cat'&&L.length?catHtml(L):L.length?`<table><tr><th>Producto</th><th>Código</th><th class="n">Costo</th><th class="n">Precio</th><th class="n">Existencias</th><th class="n">Aviso en</th><th class="n">Valor en costo</th><th></th></tr>${L.map(p=>`<tr><td><b>${esc(p.name)}</b><small style="display:block">${esc([p.unit==='kg'?'⚖️ Por peso':'',p.cat,p.brand].filter(Boolean).join(' · '))}</small></td><td class="mu">${esc(p.code||'—')}</td><td class="n">${m(p.cost)}${p.unit==='kg'?'/kg':''}</td><td class="n">${m(p.price)}${p.unit==='kg'?'/kg':''}</td><td class="n ${sc(p)}">${p.stock<=0?'Agotado':fs(p)}</td><td class="n">${p.min}</td><td class="n">${m(p.stock*p.cost)}</td><td class="n"><button class="b g" data-a="edit" data-id="${p.id}">Editar</button> <button class="b g" data-a="del" data-id="${p.id}">Eliminar</button></td></tr>`).join('')}</table>`:'<p class="mu">No hay productos que mostrar. Agrega uno con “+ Producto” o escanea su código.</p>';
+}
+function openDlg(id,code){
+ editId=id;const p=P.find(x=>x.id===id)||{};
+ $('#dt').textContent=id?'Editar producto':'Nuevo producto';
+ $('#fc1').value=p.code||code||'';$('#fn1').value=p.name||'';$('#fca').value=p.cat||'';$('#fbr').value=p.brand||'';$('#dlc').innerHTML=uniq('cat').map(x=>`<option value="${esc(x)}">`).join('');$('#dlb').innerHTML=uniq('brand').map(x=>`<option value="${esc(x)}">`).join('');$('#fco').value=p.cost??'';$('#fpr').value=p.price??'';$('#fst').value=p.stock??'';$('#fmi').value=p.min??3;$('#fe').hidden=true;
+ $('#fun').value=p.unit==='kg'?'kg':'pz';updU();$('#dlg').showModal();
+}
+function r3(x){return Math.round(x*1000)/1000}
+function fq(x){return (+x).toFixed(3).replace(/\.?0+$/,'')}
+function fs(p){return p.unit==='kg'?fq(p.stock)+' kg':p.stock}
+function lt(c){return Math.round(c.price*c.qty*100)/100}
+function updU(){const k=$('#fun').value==='kg';$('#lco').textContent=k?'Costo por kilo':'Costo';$('#lpr').textContent=k?'Precio por kilo':'Precio de venta';$('#lst').textContent=k?'Existencias (kg)':'Existencias';$('#fuh').textContent=k?'Se vende por peso: registra el precio de 1 kilo y cuántos kilos tienes. Al vender, escribes el peso (o el monto en pesos) y el total se calcula solo. Ejemplo: croquetas a $40 el kilo: ¼ kg = $10.':'Se vende por pieza: cada toque suma 1 unidad al ticket.'}
+let wp=null,wkg=0;
+function openW(p){wp=p;wkg=0;$('#wt').textContent='⚖️ '+p.name;$('#wpp').textContent='Precio por kilo: '+m(p.price)+' · Disponible: '+fq(p.stock)+' kg';$('#wex').textContent=p.price>0?'Con este precio, $10 son '+fq(10/p.price)+' kg ('+Math.round(10000/p.price)+' g) y ¼ kg cuesta '+m(p.price/4)+'.':'';$('#wk').value=$('#wm').value='';$('#wu').value='1';setW(0);$('#wd').showModal();setTimeout(()=>$('#wk').focus(),60)}
+function setW(kg,src){wkg=r3(Math.max(0,kg));const f=+$('#wu').value;if(src!=='k')$('#wk').value=wkg?+(wkg/f).toFixed(3):'';if(src!=='m')$('#wm').value=wkg?(wkg*wp.price).toFixed(2):'';const bad=wkg>wp.stock+1e-9;$('#wsum').className=bad?'er':'';$('#wsum').textContent=!wkg?'Elige un atajo o escribe el peso o el monto.':bad?'Solo hay '+fq(wp.stock)+' kg disponibles.':'Se lleva '+fq(wkg)+' kg ('+Math.round(wkg*1000)+' g) por '+m(wkg*wp.price);$('#wad').disabled=!wkg||bad}
+function wAdd(){if(!(wkg>0))return;const p=wp,c=cart.find(x=>x.pid===p.id),t=r3((c?c.qty:0)+wkg);if(t>p.stock+1e-9){toast('Solo hay '+fq(p.stock)+' kg de '+p.name,'er');return}c?c.qty=t:cart.push({pid:p.id,name:p.name,price:p.price,cost:p.cost,qty:wkg,unit:'kg'});$('#wd').close();navigator.vibrate&&navigator.vibrate(30);drawCt()}
+function saveP(){
+ const code=$('#fc1').value.trim(),name=$('#fn1').value.trim(),cat=$('#fca').value.trim(),brand=$('#fbr').value.trim(),unit=$('#fun').value,cost=+$('#fco').value||0,price=+$('#fpr').value,stock=Math.max(0,unit==='kg'?r3(+$('#fst').value||0):Math.floor(+$('#fst').value||0)),min=Math.max(0,unit==='kg'?r3(+$('#fmi').value||0):Math.floor(+$('#fmi').value||0));
+ const er=s=>{$('#fe').textContent=s;$('#fe').hidden=false};
+ if(!name)return er('Escribe el nombre del producto.');
+ if(!(price>=0)||$('#fpr').value==='')return er('Escribe el precio de venta.');
+ if(code&&P.some(p=>p.code===code&&p.id!==editId))return er('Ese código ya pertenece a otro producto.');
+ if(editId){Object.assign(P.find(p=>p.id===editId),{code,name,cat,brand,unit,cost,price,stock,min})}else P.push({id:uid(),code,name,cat,brand,unit,cost,price,stock,min});
+ save();$('#dlg').close();toast('Producto guardado');render();
+}
+$('#fcam').onclick=()=>scan(c=>{$('#fc1').value=c},false);
+$('#fun').onchange=updU;
+$('#wk').oninput=()=>setW((+$('#wk').value||0)*(+$('#wu').value),'k');
+$('#wm').oninput=()=>setW(wp.price>0?(+$('#wm').value||0)/wp.price:0,'m');
+$('#wu').onchange=()=>setW(wkg);
+
+/* ---------- HOY ---------- */
+function vHoy(){
+ const L=S.filter(s=>day(s.ts)===D).sort((a,b)=>b.ts-a.ts);
+ const tv=L.reduce((a,s)=>a+s.total,0),gn=L.reduce((a,s)=>a+s.profit,0),ar=L.reduce((a,s)=>a+s.items.reduce((x,i)=>x+i.qty,0),0);
+ const map={};L.forEach(s=>s.items.forEach(i=>{const k=i.pid||'l:'+i.name;const r=map[k]||(map[k]={n:i.name,q:0,v:0,g:0});r.q+=i.qty;r.v+=i.qty*i.price;r.g+=i.qty*(i.price-i.cost)}));
+ const R=Object.values(map).sort((a,b)=>b.g-a.g);
+ $('#v').innerHTML=`<div class="row"><input id="dd" type="date" value="${D}" style="flex:0 0 auto"><span class="mu">${D===day(Date.now())?'Hoy':'Revisando otro día'}</span></div>
+ <div class="st"><div>Total vendido<b>${m(tv)}</b></div><div>Ganancia<b class="ok">${m(gn)}</b></div><div>Ventas<b>${L.length}</b></div><div>Artículos (y kilos)<b>${r3(ar)}</b></div><div>Ticket promedio<b>${m(L.length?tv/L.length:0)}</b></div><div>Margen<b>${tv?(gn/tv*100).toFixed(1):'0.0'}%</b></div></div>
+ <details class="card"><summary>Ganancia por producto</summary>${R.length?`<div class="tw"><table><tr><th>Producto</th><th class="n">Unidades</th><th class="n">Ingresos</th><th class="n">Ganancia</th></tr>${R.map(r=>`<tr><td>${esc(r.n)}</td><td class="n">${r3(r.q)}</td><td class="n">${m(r.v)}</td><td class="n ${r.g<0?'er':'ok'}">${m(r.g)}</td></tr>`).join('')}</table></div>`:'<p class="mu">Sin ventas este día.</p>'}</details>
+ <div class="card"><h3 style="margin:0">Ventas del día</h3>${L.length?L.map(s=>`<div class="sale"><div class="h"><b>${new Date(s.ts).toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'})} · ${m(s.total)}</b><span><span class="ok">ganancia ${m(s.profit)}</span> <button class="b g" data-a="anular" data-id="${s.id}">Anular</button></span></div><small>${s.items.map(i=>(i.unit==='kg'?fq(i.qty)+' kg de ':i.qty+'× ')+esc(i.name)).join(', ')}</small></div>`).join(''):'<p class="mu">Todavía no hay ventas registradas este día.</p>'}</div>`;
+ $('#dd').onchange=e=>{D=e.target.value||day(Date.now());vHoy()};
+}
+
+/* ---------- ACCIONES ---------- */
+let arm=null;
+function confirmTwice(b,txt){if(arm===b)return true;if(arm)arm.textContent=arm._t;b._t=b.textContent;b.textContent=txt;arm=b;setTimeout(()=>{if(arm===b){b.textContent=b._t;arm=null}},3000);return false}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id,i=+b.dataset.i;
+ if(a==='add')addCart(id);
+ else if(a==='inc'){const c=cart[i],p=P.find(x=>x.id===c.pid),s=c.unit==='kg'?.25:1;if(!c.pid||c.qty+s<=p.stock+1e-9){c.qty=r3(c.qty+s);drawCt()}else toast('No hay más existencias','er')}
+ else if(a==='dec'){const c=cart[i];c.qty=r3(c.qty-(c.unit==='kg'?.25:1));if(c.qty<=0.0001)cart.splice(i,1);drawCt()}
+ else if(a==='rm'){cart.splice(i,1);drawCt()}
+ else if(a==='free'){const n=$('#fn').value.trim(),pr=+$('#fp').value;if(!n||!(pr>0)){toast('Escribe concepto y precio','er');return}cart.push({pid:null,name:n,price:pr,cost:+$('#fc').value||0,qty:1});$('#fn').value=$('#fp').value=$('#fc').value='';drawCt()}
+ else if(a==='pay')pay();
+ else if(a==='guide')$('#gd').showModal();
+ else if(a==='wkg')setW(+b.dataset.v);
+ else if(a==='wmoney')setW(wp.price>0?+b.dataset.v/wp.price:0);
+ else if(a==='wadd')wAdd();
+ else if(a==='wclose')$('#wd').close();
+ else if(a==='camperm'){$('#gd').close();askCam()}
+ else if(a==='pclose')$('#pd').close();
+ else if(a==='pretry'){$('#pd').close();askCam().then(ok=>{if(ok&&lastScan)scan(lastScan.cb,lastScan.cont)})}
+ else if(a==='gclose')$('#gd').close();
+ else if(a==='hidetip'){HT[tab]=1;try{localStorage.setItem('pv_t',JSON.stringify(HT))}catch(e){}tipDraw()}
+ else if(a==='showtips'){HT={};try{localStorage.removeItem('pv_t')}catch(e){}$('#gd').close();tipDraw()}
+ else if(a==='new')openDlg(null);
+ else if(a==='edit')openDlg(id);
+ else if(a==='save')saveP();
+ else if(a==='close')$('#dlg').close();
+ else if(a==='del'){if(confirmTwice(b,'¿Seguro?')){P=P.filter(p=>p.id!==id);cart=cart.filter(c=>c.pid!==id);save();render()}}
+ else if(a==='anular'){if(confirmTwice(b,'¿Seguro?')){const s=S.find(x=>x.id===id);s.items.forEach(it=>{const p=P.find(x=>x.id===it.pid);if(p)p.stock=r3(p.stock+it.qty)});S=S.filter(x=>x.id!==id);save();toast('Venta anulada, existencias devueltas');render()}}
+});
+
+/* ---------- ESCÁNER ---------- */
+let stream,raf,last='',lastT=0;
+function camErr(e){const n=e&&e.name;$('#pm').textContent=n==='NotFoundError'?'No encontré una cámara en este dispositivo.':n==='NotReadableError'?'La cámara la está usando otra app. Ciérrala e inténtalo de nuevo.':'El navegador tiene bloqueado el permiso de la cámara para esta página.';$('#pf').hidden=window.top===window.self;$('#pd').showModal()}
+async function askCam(){if(!navigator.mediaDevices){camErr({});return false}try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});s.getTracks().forEach(t=>t.stop());toast('✅ Cámara permitida. Ya puedes escanear.');return true}catch(e){camErr(e);return false}}
+let lastScan=null;
+async function scan(cb,cont){lastScan={cb,cont};
+ if(!('BarcodeDetector' in window)||!navigator.mediaDevices){toast('Este navegador no puede leer códigos con la cámara. Usa Chrome en Android, un lector USB/Bluetooth o escribe el código.','er');return}
+ try{const q=await navigator.permissions.query({name:'camera'});if(q.state==='denied'){camErr({name:'NotAllowedError'});return}}catch(e){}
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}})}catch(e){camErr(e);return}
+ const v=$('#vid');v.srcObject=stream;$('#scn').hidden=false;try{await v.play()}catch(e){}
+ const det=new BarcodeDetector();
+ const tick=async()=>{if(!stream)return;
+  try{const r=await det.detect(v);if(r.length){const c=r[0].rawValue;if(c!==last||Date.now()-lastT>2500){last=c;lastT=Date.now();navigator.vibrate&&navigator.vibrate(60);cb(c);if(!cont){stopScan();return}}}}catch(e){}
+  raf=requestAnimationFrame(tick)};
+ tick();
+}
+function stopScan(){cancelAnimationFrame(raf);stream&&stream.getTracks().forEach(t=>t.stop());stream=null;$('#scn').hidden=true}
+$('#sx').onclick=stopScan;
+render();
+</script></body></html>
