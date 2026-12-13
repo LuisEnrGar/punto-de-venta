@@ -211,6 +211,7 @@ label.ck{display:flex;gap:8px;align-items:center;margin-top:10px}label.ck input{
 <button class="b big" data-a="lxcam">📷 Abrir cámara y enviar códigos</button>
 <form id="lxf"><div class="row"><input id="lxi" inputmode="numeric" autocomplete="off" placeholder="O escribe el código"><button class="b g" type="submit">Enviar</button></div></form>
 <p id="lxs" style="font-weight:700"></p>
+<label class="ck"><input type="checkbox" id="lxl"><span>Solo en este teléfono (no enviar a la computadora)</span></label>
 <label class="ck"><input type="checkbox" id="lxc"><span>Este equipo <b>recibe</b> las lecturas (actívalo en la computadora)</span></label>
 <div class="row" style="justify-content:flex-end"><button class="b g" data-a="lxclose">Cerrar</button></div></dialog>
 <div id="scn" hidden><video id="vid" playsinline muted></video><div id="sl">Apunta al código de barras</div><button class="b" id="sx">✔ Listo (cerrar cámara)</button></div>
@@ -608,6 +609,8 @@ function extra(a,b,id){
  else if(a==='sclose')$('#sd').close();
  else if(a==='lector'){$('#lxc').checked=rxOn();$('#lxs').textContent='';$('#lx').showModal()}
  else if(a==='lxcam')lxCam();
+ else if(a==='lxcopy'){const c=b.dataset.c;copyTxt(c).then(ok=>lxSay(ok?'📋 Copiado: '+c:'⚠️ No pude copiar. Mantén presionado el código para copiarlo: '+c,c))}
+ else if(a==='lxhere'){const c=b.dataset.c;stopScan();if($('#lx').open)$('#lx').close();toast(String(remoteScan(c)).replace(/en la computadora/g,'aquí'))}
  else if(a==='lxclose')$('#lx').close();
  else if(a==='logout'){if(confirmTwice(b,'¿Seguro?')){clearLocal();auth.signOut().then(()=>location.reload(),()=>location.reload())}}
  else return false;
@@ -735,14 +738,19 @@ function refresh(){clearTimeout(rrT);rrT=setTimeout(()=>{
 
 /* ----- lector en el celular ----- */
 function rxOn(){let v=null;try{v=localStorage.getItem('pv_rx')}catch(e){}return v===null?matchMedia('(pointer:fine)').matches:v==='1'}
+function rxBadge(){const b=document.querySelector('.gb[data-a="lector"]');if(b){b.textContent=rxOn()?'📡 Recibe':'📱 Lector';b.title=rxOn()?'Este equipo recibe los códigos del celular':'Usar el celular como lector de códigos'}}
 function listenScans(){
+ rxBadge();
  unsubs.push(ROOT.collection('lecturas').onSnapshot(snap=>snap.docChanges().forEach(ch=>{
   if(ch.type!=='added')return;const d=ch.doc.data(),ref=ch.doc.ref;
   if(d.dev===DEV||d.res||d.claim||!rxOn())return;
-  if(Math.abs(Date.now()-d.ts)>120000){ref.delete().catch(()=>{});return}
+  /* edad según el reloj del servidor, para que un celular con la hora mal no haga que se descarte */
+  const t=d.st&&d.st.toMillis?d.st.toMillis():d.ts;
+  if(Math.abs(Date.now()-t)>600000){ref.delete().catch(()=>{});return}
   fdb.runTransaction(tx=>tx.get(ref).then(s=>{if(!s.exists||s.data().claim)return false;tx.update(ref,{claim:DEV});return true}))
-   .then(mine=>{if(mine)return ref.update({res:remoteScan(d.code)})}).catch(e=>console.warn(e))
- }),e=>console.warn(e)))}
+   .then(mine=>{if(!mine)return;let r;try{r=remoteScan(d.code)}catch(e){console.warn(e);r='⚠️ Error en la computadora: '+(e&&e.message||e)}return ref.update({res:r})})
+   .catch(e=>{console.warn(e);toast('Lector remoto: '+(e&&e.code||e),'er')})
+ }),e=>{console.warn(e);toast('No puedo recibir lecturas ('+(e&&e.code||'error')+'). Revisa las reglas de Firestore para "lecturas".','er')}))}
 function remoteScan(code){
  const p=byCode(code),open=topDlg(),id=open&&open.id;
  if(id==='dlg'){$('#fc1').value=code;return '✅ Código puesto en el producto'}
@@ -754,18 +762,21 @@ function remoteScan(code){
  const qty=()=>cart.reduce((x,k)=>x+k.qty,0),a=qty();addCart(p.id);
  if(p.unit==='kg')return p.stock>0?'⚖️ '+dn(p)+': elige el peso en la computadora':'⚠️ Sin existencias de '+dn(p);
  return qty()>a?'✅ '+dn(p)+' · Total '+m(total()):'⚠️ Sin existencias de '+dn(p)}
-function lxSay(t){$('#lxs').textContent=t;$('#sl').textContent=t}
+function lxBtns(c){return '<div style="margin-top:8px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="b g" data-a="lxcopy" data-c="'+esc(c)+'">📋 Copiar</button><button class="b" data-a="lxhere" data-c="'+esc(c)+'">📲 Usar aquí</button></div>'}
+function lxSay(t,code){$('#lxs').innerHTML=esc(t)+(code?lxBtns(code):'');$('#sl').innerHTML=esc(t)+(code?lxBtns(code):'')}
+async function copyTxt(t){try{await navigator.clipboard.writeText(t);return true}catch(e){try{const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';(topDlg()||document.body).appendChild(x);x.select();const ok=document.execCommand('copy');x.remove();return ok}catch(e2){return false}}}
+function lxLocal(code){code=String(code||'').trim();if(!code)return;lxSay('📟 Leído: '+code,code)}
 function sendScan(code){
  code=String(code||'').trim();if(!code)return;
- if(!ready){lxSay('Sin conexión todavía');return}
- const ref=ROOT.collection('lecturas').doc();let done=false,off=null;
- const end=t=>{if(done)return;done=true;clearTimeout(tm);off&&off();lxSay(t);navigator.vibrate&&navigator.vibrate(t[0]==='✅'?60:[80,60,80]);ref.delete().catch(()=>{})};
- const tm=setTimeout(()=>end('⚠️ La computadora no respondió. Revisa que tenga la sesión abierta, con internet y recibiendo lecturas.'),8000);
- lxSay('📤 Enviando '+code+'…');
- off=ref.onSnapshot(s=>{const d=s.data();if(d&&d.res)end(d.res)});
- ref.set({code,ts:Date.now(),dev:DEV}).catch(e=>end('⚠️ No se pudo enviar'))}
+ if(!ready){lxSay('Sin conexión todavía',code);return}
+ const ref=ROOT.collection('lecturas').doc();let done=false,off=null,claimed=false;
+ const end=t=>{if(done)return;done=true;clearTimeout(tm);off&&off();lxSay(t,code);navigator.vibrate&&navigator.vibrate(t[0]==='✅'?60:[80,60,80]);ref.delete().catch(()=>{})};
+ const tm=setTimeout(()=>end(claimed?'⚠️ La computadora recibió el código pero no terminó de procesarlo.':'⚠️ La computadora no respondió. En la compu debe verse el botón “📡 Recibe” arriba, con la sesión abierta y con internet.'),10000);
+ lxSay('📤 Enviando '+code+'…',code);
+ off=ref.onSnapshot(s=>{const d=s.data();if(d&&d.claim)claimed=true;if(d&&d.res)end(d.res)});
+ ref.set({code,ts:Date.now(),st:firebase.firestore.FieldValue.serverTimestamp(),dev:DEV}).catch(e=>end('⚠️ No se pudo enviar ('+(e&&e.code||'error')+')'))}
 let wake=null;
-function lxCam(){$('#sl').textContent='Apunta al código. Se manda a la computadora.';scan(sendScan,true);navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>wake=w).catch(()=>{})}
+function lxCam(){const loc=$('#lxl').checked;$('#sl').textContent=loc?'Apunta al código. Se queda en este teléfono.':'Apunta al código. Se manda a la computadora.';scan(loc?lxLocal:sendScan,true);navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>wake=w).catch(()=>{})}
 
 /* ----- inicio de sesión ----- */
 function showLogin(msg){$('#login').hidden=false;document.querySelectorAll('header,#tp,#v').forEach(e=>e.inert=true);$('#lge').textContent=msg||'';$('#lgb').disabled=false;$('#lgb').textContent='Entrar'}
@@ -785,8 +796,8 @@ function initCloud(){
  $('#lgf').onsubmit=e=>{e.preventDefault();let u=$('#lgu').value.trim().toLowerCase();if(!u||!$('#lgp').value){$('#lge').textContent='Escribe usuario y contraseña';return}
   if(!u.includes('@'))u+=DOMAIN;$('#lge').textContent='';$('#lgb').disabled=true;$('#lgb').textContent='Entrando…';
   auth.signInWithEmailAndPassword(u,$('#lgp').value).then(()=>{$('#lgp').value=''}).catch(e=>showLogin(e.code==='auth/network-request-failed'?'No hay internet':e.code==='auth/too-many-requests'?'Demasiados intentos. Espera unos minutos.':'Usuario o contraseña incorrectos'))};
- $('#lxc').onchange=e=>{try{localStorage.setItem('pv_rx',e.target.checked?'1':'0')}catch(x){}};
- $('#lxf').onsubmit=e=>{e.preventDefault();sendScan($('#lxi').value);$('#lxi').value=''};
+ $('#lxc').onchange=e=>{try{localStorage.setItem('pv_rx',e.target.checked?'1':'0')}catch(x){}rxBadge()};
+ $('#lxf').onsubmit=e=>{e.preventDefault();const c=$('#lxi').value;$('#lxl').checked?lxLocal(c):sendScan(c);$('#lxi').value=''};
  addEventListener('offline',()=>toast('Sin internet: los cambios se guardan y se suben después','wa'));
  addEventListener('online',()=>toast('Internet de vuelta'))}
 initCloud();
