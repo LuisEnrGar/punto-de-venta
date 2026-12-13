@@ -147,7 +147,7 @@ label.ck{display:flex;gap:8px;align-items:center;margin-top:10px}label.ck input{
 <header><h1>🧾 Punto de venta</h1><nav><button data-t="venta" title="Cobrar a un cliente"><span class="ni">🛒</span>Venta</button><button data-t="alm" title="Productos, costos y existencias"><span class="ni">📦</span>Almacén<span id="bd" hidden></span></button><button data-t="hoy" title="Ventas y ganancias del día"><span class="ni">📊</span>Hoy</button><button data-t="prov" title="Lo que debes a proveedores y lo que hay que pedirles"><span class="ni">🚚</span>Proveedores<span id="bp" hidden></span></button><button data-t="mas" title="Respaldo, fiado, corte de caja y resurtido"><span class="ni">🧰</span>Más</button></nav><button class="gb" data-a="lector" title="Usar el celular como lector de códigos">📱 Lector</button><button class="gb" data-a="guide" title="Aprende a usar el sistema paso a paso">💡 Guía</button></header><div id="tp"></div>
 <main id="v"></main>
 <dialog id="dlg"><h3 id="dt" style="margin:0 0 4px"></h3>
-<label>Código de barras</label><div class="row" style="margin:0"><input id="fc1" placeholder="Escanea o escribe"><button class="b g" id="fcam" title="Escanear con la cámara">📷</button></div><small class="mu">Escríbelo o escánealo. Es opcional, pero con él cobras más rápido.</small>
+<label>Código de barras</label><div class="row" style="margin:0"><input id="fc1" placeholder="Escanea o escribe"><button class="b g" id="fcam" title="Escanear con la cámara">📷</button></div><small class="mu">Escríbelo o escánealo. Es opcional, pero con él cobras más rápido. También puedes leerlo con el celular desde “📱 Lector” y aparece aquí.</small>
 <label>Nombre</label><input id="fn1" autocomplete="off" autocapitalize="sentences" placeholder="Ej. Agua natural"><label>¿Cómo se vende?</label><select id="fun" style="width:100%"><option value="pz">Por pieza (con o sin código)</option><option value="kg">Por peso: kilos o gramos (verdura, fruta, queso, croquetas…)</option></select><small id="fuh" class="mu"></small><div id="fpb"><label>Contenido o tamaño (opcional)</label><div class="row" style="margin:0"><input id="fpn" inputmode="decimal" autocomplete="off" placeholder="Ej. 600" style="flex:1 1 120px"><select id="fpu" style="flex:0 0 150px"><option value="">Unidad…</option><option value="ml">ml (mililitros)</option><option value="L">L (litros)</option><option value="g">g (gramos)</option><option value="kg">kg (kilos)</option></select></div><div class="row" style="margin:6px 0 0"><button type="button" class="b g chp" data-a="pres" data-n="250" data-u="ml">250 ml</button><button type="button" class="b g chp" data-a="pres" data-n="355" data-u="ml">355 ml</button><button type="button" class="b g chp" data-a="pres" data-n="500" data-u="ml">500 ml</button><button type="button" class="b g chp" data-a="pres" data-n="600" data-u="ml">600 ml</button><button type="button" class="b g chp" data-a="pres" data-n="1" data-u="L">1 L</button><button type="button" class="b g chp" data-a="pres" data-n="1.5" data-u="L">1.5 L</button><button type="button" class="b g chp" data-a="pres" data-n="2" data-u="L">2 L</button><button type="button" class="b g chp" data-a="pres" data-n="3" data-u="L">3 L</button><button type="button" class="b g chp" data-a="pres" data-n="100" data-u="g">100 g</button><button type="button" class="b g chp" data-a="pres" data-n="250" data-u="g">250 g</button><button type="button" class="b g chp" data-a="pres" data-n="500" data-u="g">500 g</button><button type="button" class="b g chp" data-a="pres" data-n="1" data-u="kg">1 kg</button><button type="button" class="b g chp" data-a="pres" data-n="" data-u="">Quitar</button></div><small class="mu">Toca un botón rápido o escribe el tuyo. Así “Agua 600 ml” y “Agua 1 L” son productos distintos.</small></div><div id="fdup" class="al" hidden style="margin:10px 0 0"></div>
 <div class="row" style="margin:0"><div style="flex:1"><label>Categoría (opcional)</label><input id="fca" list="dlc" placeholder="Ej. Bebidas"></div><div style="flex:1"><label>Marca (opcional)</label><input id="fbr" list="dlb" placeholder="Ej. Coca-Cola"></div></div><datalist id="dlc"></datalist><datalist id="dlb"></datalist>
 <label>Proveedor (opcional)</label><input id="fpv" list="dlv" autocomplete="off" placeholder="Ej. Sabritas"><datalist id="dlv"></datalist>
@@ -610,6 +610,7 @@ function extra(a,b,id){
  else if(a==='lector'){$('#lxc').checked=rxOn();$('#lxs').textContent='';$('#lx').showModal()}
  else if(a==='lxcam')lxCam();
  else if(a==='lxcopy'){const c=b.dataset.c;copyTxt(c).then(ok=>lxSay(ok?'📋 Copiado: '+c:'⚠️ No pude copiar. Mantén presionado el código para copiarlo: '+c,c))}
+ else if(a==='lxsend')sendScan(b.dataset.c);
  else if(a==='lxhere'){const c=b.dataset.c;stopScan();if($('#lx').open)$('#lx').close();toast(String(remoteScan(c)).replace(/en la computadora/g,'aquí'))}
  else if(a==='lxclose')$('#lx').close();
  else if(a==='logout'){if(confirmTwice(b,'¿Seguro?')){clearLocal();auth.signOut().then(()=>location.reload(),()=>location.reload())}}
@@ -748,12 +749,12 @@ function listenScans(){
   const t=d.st&&d.st.toMillis?d.st.toMillis():d.ts;
   if(Math.abs(Date.now()-t)>600000){ref.delete().catch(()=>{});return}
   fdb.runTransaction(tx=>tx.get(ref).then(s=>{if(!s.exists||s.data().claim)return false;tx.update(ref,{claim:DEV});return true}))
-   .then(mine=>{if(!mine)return;let r;try{r=remoteScan(d.code)}catch(e){console.warn(e);r='⚠️ Error en la computadora: '+(e&&e.message||e)}return ref.update({res:r})})
+   .then(mine=>{if(!mine)return;toast('📱 Lectura recibida: '+d.code);let r;try{r=remoteScan(d.code)}catch(e){console.warn(e);r='⚠️ Error en la computadora: '+(e&&e.message||e)}return ref.update({res:r})})
    .catch(e=>{console.warn(e);toast('Lector remoto: '+(e&&e.code||e),'er')})
  }),e=>{console.warn(e);toast('No puedo recibir lecturas ('+(e&&e.code||'error')+'). Revisa las reglas de Firestore para "lecturas".','er')}))}
 function remoteScan(code){
  const p=byCode(code),open=topDlg(),id=open&&open.id;
- if(id==='dlg'){$('#fc1').value=code;return '✅ Código puesto en el producto'}
+ if(id==='dlg'){const f=$('#fc1');f.value=code;f.dispatchEvent(new Event('input',{bubbles:true}));f.dispatchEvent(new Event('change',{bubbles:true}));return '✅ Código puesto en el producto'}
  if(id==='rd'){if(!p)return '❌ Ese código no está registrado';$('#rq').value='';rFill(p.id);return '✅ '+dn(p)+' listo para recibir'}
  if(id==='sd'||id==='lx')open.close();else if(open)return '⏳ Termina la ventana abierta en la computadora';
  if(tab==='alm'){if(p){openRcv(p.id);return '✅ '+dn(p)+': anota cuánto llegó'}openDlg(null,code);return '🆕 Registra el producto en la computadora'}
@@ -762,15 +763,15 @@ function remoteScan(code){
  const qty=()=>cart.reduce((x,k)=>x+k.qty,0),a=qty();addCart(p.id);
  if(p.unit==='kg')return p.stock>0?'⚖️ '+dn(p)+': elige el peso en la computadora':'⚠️ Sin existencias de '+dn(p);
  return qty()>a?'✅ '+dn(p)+' · Total '+m(total()):'⚠️ Sin existencias de '+dn(p)}
-function lxBtns(c){return '<div style="margin-top:8px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="b g" data-a="lxcopy" data-c="'+esc(c)+'">📋 Copiar</button><button class="b" data-a="lxhere" data-c="'+esc(c)+'">📲 Usar aquí</button></div>'}
-function lxSay(t,code){$('#lxs').innerHTML=esc(t)+(code?lxBtns(code):'');$('#sl').innerHTML=esc(t)+(code?lxBtns(code):'')}
+function lxBtns(c,snd){return '<div style="margin-top:8px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="b g" data-a="lxcopy" data-c="'+esc(c)+'">📋 Copiar</button><button class="b" data-a="lxhere" data-c="'+esc(c)+'">📲 Usar aquí</button>'+(snd?'<button class="b wsp" data-a="lxsend" data-c="'+esc(c)+'">💻 Enviar a la compu</button>':'')+'</div>'}
+function lxSay(t,code,snd){const h=esc(t)+(code?lxBtns(code,snd):'');$('#lxs').innerHTML=h;$('#sl').innerHTML=h}
 async function copyTxt(t){try{await navigator.clipboard.writeText(t);return true}catch(e){try{const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';(topDlg()||document.body).appendChild(x);x.select();const ok=document.execCommand('copy');x.remove();return ok}catch(e2){return false}}}
-function lxLocal(code){code=String(code||'').trim();if(!code)return;lxSay('📟 Leído: '+code,code)}
+function lxLocal(code){code=String(code||'').trim();if(!code)return;lxSay('📟 Leído: '+code,code,true)}
 function sendScan(code){
  code=String(code||'').trim();if(!code)return;
- if(!ready){lxSay('Sin conexión todavía',code);return}
+ if(!ready){lxSay('Sin conexión todavía',code,true);return}
  const ref=ROOT.collection('lecturas').doc();let done=false,off=null,claimed=false;
- const end=t=>{if(done)return;done=true;clearTimeout(tm);off&&off();lxSay(t,code);navigator.vibrate&&navigator.vibrate(t[0]==='✅'?60:[80,60,80]);ref.delete().catch(()=>{})};
+ const end=t=>{if(done)return;done=true;clearTimeout(tm);off&&off();lxSay(t,code,t[0]!=='✅');navigator.vibrate&&navigator.vibrate(t[0]==='✅'?60:[80,60,80]);ref.delete().catch(()=>{})};
  const tm=setTimeout(()=>end(claimed?'⚠️ La computadora recibió el código pero no terminó de procesarlo.':'⚠️ La computadora no respondió. En la compu debe verse el botón “📡 Recibe” arriba, con la sesión abierta y con internet.'),10000);
  lxSay('📤 Enviando '+code+'…',code);
  off=ref.onSnapshot(s=>{const d=s.data();if(d&&d.claim)claimed=true;if(d&&d.res)end(d.res)});
