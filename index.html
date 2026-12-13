@@ -609,7 +609,7 @@ function extra(a,b,id){
  else if(a==='lector'){$('#lxc').checked=rxOn();$('#lxs').textContent='';$('#lx').showModal()}
  else if(a==='lxcam')lxCam();
  else if(a==='lxclose')$('#lx').close();
- else if(a==='logout'){if(confirmTwice(b,'¿Seguro?'))auth.signOut()}
+ else if(a==='logout'){if(confirmTwice(b,'¿Seguro?')){clearLocal();auth.signOut().then(()=>location.reload(),()=>location.reload())}}
  else return false;
  return true}
 
@@ -707,13 +707,20 @@ function finishInit(){
 
 function startSync(){
  ready=false;got={};resetLast();
- ROOT=fdb.collection('tiendas').doc('principal');
+ const me=auth.currentUser;
+ fdb.collection('usuarios').doc(me.uid).get().then(d=>{
+ if(!auth.currentUser||auth.currentUser.uid!==me.uid)return;
+ const t=d.exists?d.data().tienda:'';
+ if(!t||typeof t!=='string'){stopSync();showLogin('Este usuario no tiene tienda asignada. Pide que lo den de alta.');auth.signOut();return}
+ ROOT=fdb.collection('tiendas').doc(t);
  COLS.forEach(n=>unsubs.push(ROOT.collection(n).onSnapshot({includeMetadataChanges:true},snap=>{
   if(!ready){let had=false;try{had=!!localStorage.getItem('pv_sync')}catch(e){}
    if(!snap.metadata.fromCache||had){got[n]=snap;if(COLS.every(x=>got[x]))finishInit()}return}
   if(snap.metadata.hasPendingWrites)return;
   if(apply(n,read(n,snap))){save();refresh()}
- },e=>{console.warn(e);const msg=e.code==='permission-denied'?'Este usuario no está en las reglas de Firestore. Agrega su UID y publica.':'No se pudo conectar con la base de datos ('+e.code+').';stopSync();showLogin(msg);auth.signOut()})))}
+ },e=>{console.warn(e);const msg=e.code==='permission-denied'?'Este usuario no tiene acceso a su tienda. Revisa su ficha en la colección usuarios.':'No se pudo conectar con la base de datos ('+e.code+').';stopSync();showLogin(msg);auth.signOut()})))
+ }).catch(e=>{console.warn(e);stopSync();showLogin(e&&e.code==='permission-denied'?'Este usuario no tiene acceso. Revisa su ficha en la colección usuarios.':'No se pudo conectar con la base de datos ('+(e&&e.code)+').');auth.signOut()})}
+function clearLocal(){try{Object.keys(localStorage).filter(k=>k.indexOf('pv_')===0&&k!=='pv_rx').forEach(k=>localStorage.removeItem(k))}catch(e){}}
 function stopSync(){ready=false;unsubs.forEach(u=>u());unsubs=[]}
 
 /* redibujar sin borrar lo que se está escribiendo */
@@ -770,6 +777,9 @@ function initCloud(){
  fdb.enablePersistence({synchronizeTabs:true}).catch(()=>{});
  $('#lgb').disabled=true;$('#lgb').textContent='Cargando…';
  auth.onAuthStateChanged(u=>{stopSync();document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+  if(u){let last=null;try{last=localStorage.getItem('pv_uid')}catch(e){}
+   if(last&&last!==u.uid){clearLocal();try{localStorage.setItem('pv_uid',u.uid)}catch(e){}location.reload();return}
+   try{localStorage.setItem('pv_uid',u.uid)}catch(e){}}
   if(u){showLogin();$('#lgb').disabled=true;$('#lgb').textContent='Conectando…';startSync()}
   else showLogin($('#lge').textContent)});
  $('#lgf').onsubmit=e=>{e.preventDefault();let u=$('#lgu').value.trim().toLowerCase();if(!u||!$('#lgp').value){$('#lge').textContent='Escribe usuario y contraseña';return}
