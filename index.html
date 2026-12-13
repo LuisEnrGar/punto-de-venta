@@ -13,7 +13,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var
 header h1{font-size:18px;margin:0;flex:1}
 nav{display:flex;gap:4px}nav button{position:relative;border:0;background:transparent;color:inherit;font:inherit;font-weight:600;padding:8px 12px;border-radius:8px;cursor:pointer;opacity:.75}
 nav button.on{background:rgba(255,255,255,.2);opacity:1}
-#bd{position:absolute;top:-2px;right:-2px;background:var(--er);color:#fff;border-radius:99px;font-size:11px;min-width:18px;height:18px;line-height:18px;text-align:center}
+#bd,#bp{position:absolute;top:-2px;right:-2px;background:var(--er);color:#fff;border-radius:99px;font-size:11px;min-width:18px;height:18px;line-height:18px;text-align:center}
 main{max-width:1100px;margin:0 auto;padding:14px}
 .two{display:grid;grid-template-columns:1fr 340px;gap:14px;align-items:start}
 @media(max-width:800px){.two{grid-template-columns:1fr}nav button{padding:8px 9px}header h1{font-size:16px}}
@@ -138,9 +138,11 @@ label.ck{display:flex;gap:8px;align-items:center;margin-top:10px}label.ck input{
 #login{position:fixed;inset:0;z-index:40;background:linear-gradient(135deg,#6d28d9,#db2777 55%,#f97316);display:flex;align-items:center;justify-content:center;padding:18px}
 #login form{background:var(--cd);color:var(--tx);border-radius:18px;padding:22px;width:min(380px,100%);display:flex;flex-direction:column;gap:10px}
 #login input{flex:none;width:100%}#login h2{margin:0}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;color:#fff;background:#ea580c;vertical-align:middle}.pill.er2{background:#dc2626}
+.b[data-a=vnew]{background:linear-gradient(135deg,#0891b2,#2563eb);color:#fff;border:0}
 </style></head><body>
 <div id="login"><form id="lgf"><h2>🧾 Punto de venta</h2><input id="lgu" placeholder="Usuario" autocomplete="username" autocapitalize="none" spellcheck="false"><input id="lgp" type="password" placeholder="Contraseña" autocomplete="current-password"><button class="b" id="lgb" type="submit">Entrar</button><small id="lge" class="er"></small></form></div>
-<header><h1>🧾 Punto de venta</h1><nav><button data-t="venta" title="Cobrar a un cliente">🛒 Venta</button><button data-t="alm" title="Productos, costos y existencias">📦 Almacén<span id="bd" hidden></span></button><button data-t="hoy" title="Ventas y ganancias del día">📊 Hoy</button><button data-t="mas" title="Respaldo, fiado, corte de caja y resurtido">🧰 Más</button></nav><button class="gb" data-a="lector" title="Usar el celular como lector de códigos">📱 Lector</button><button class="gb" data-a="guide" title="Aprende a usar el sistema paso a paso">💡 Guía</button></header><div id="tp"></div>
+<header><h1>🧾 Punto de venta</h1><nav><button data-t="venta" title="Cobrar a un cliente">🛒 Venta</button><button data-t="alm" title="Productos, costos y existencias">📦 Almacén<span id="bd" hidden></span></button><button data-t="hoy" title="Ventas y ganancias del día">📊 Hoy</button><button data-t="prov" title="Lo que debes a proveedores y lo que hay que pedirles">🚚 Proveedores<span id="bp" hidden></span></button><button data-t="mas" title="Respaldo, fiado, corte de caja y resurtido">🧰 Más</button></nav><button class="gb" data-a="lector" title="Usar el celular como lector de códigos">📱 Lector</button><button class="gb" data-a="guide" title="Aprende a usar el sistema paso a paso">💡 Guía</button></header><div id="tp"></div>
 <main id="v"></main>
 <dialog id="dlg"><h3 id="dt" style="margin:0 0 4px"></h3>
 <label>Código de barras</label><div class="row" style="margin:0"><input id="fc1" placeholder="Escanea o escribe"><button class="b g" id="fcam" title="Escanear con la cámara">📷</button></div><small class="mu">Escríbelo o escánealo. Es opcional, pero con él cobras más rápido.</small>
@@ -173,6 +175,7 @@ label.ck{display:flex;gap:8px;align-items:center;margin-top:10px}label.ck input{
 <div class="gs" style="background:linear-gradient(135deg,#0d9488,#65a30d)"><b>⚖️ Productos por peso (verdura, fruta, queso, croquetas…)</b><ol><li>Al crear el producto elige “Por peso” y escribe el precio de 1 kilo y cuántos kilos tienes.</li><li>Al venderlo se abre una ventana: escribe el peso o el monto (“dame $10”) y el otro se calcula solo.</li><li>Ejemplo: croquetas a $40 el kilo: $10 son ¼ kg y ½ kg cuesta $20.</li><li>El almacén baja en kilos y te avisa cuando quedan pocos.</li></ol></div>
 <div class="gs" style="background:linear-gradient(135deg,#0891b2,#2563eb)"><b>📷 Código de barras</b><ol><li>En el celular, toca Escanear y apunta la cámara al código.</li><li>También puedes escribirlo a mano o usar un lector USB o Bluetooth.</li><li>En Almacén, un código ya registrado suma +1; uno nuevo abre el formulario.</li><li>¿Usas computadora? Toca “📱 Lector” en el celular y los códigos aparecen en la computadora.</li><li>¿La cámara no abre? <button class="b" data-a="camperm" style="padding:4px 10px">Activar permiso de cámara</button></li></ol></div>
 <div class="gs" style="background:linear-gradient(135deg,#15803d,#0d9488)"><b>📥 Mercancía, caducidades y WhatsApp</b><ol><li>Cuando llegue un pedido, en Almacén toca “Recibir mercancía”: cantidad, costo y, si aplica, caducidad. Si la ganancia quedó baja, te propone otro precio.</li><li>En Más → Resurtido está lo que falta, separado por proveedor, listo para mandarlo.</li><li>Después de cobrar puedes mandar el ticket. También desde Hoy, con “Ticket”.</li><li>En Más → Quién me debe, toca “Recordar” para escribirle al cliente.</li><li>WhatsApp nunca envía solo: tú tocas enviar.</li></ol></div>
+<div class="gs" style="background:linear-gradient(135deg,#0891b2,#7c3aed)"><b>🚚 Proveedores</b><ol><li>En “Hay que pedir” ves, por proveedor, lo que ya está bajo de existencias. Toca “Pedir a…” y se arma el mensaje de WhatsApp.</li><li>Cuando te surtan a crédito, al recibir la mercancía marca “Lo dejé a deber” (y cuánto pagaste ahora). También puedes usar “Registrar compra a crédito”.</li><li>En “Por pagar” ves cuánto le debes a cada proveedor y qué pago vence primero. Toca Abonar o Pagar todo.</li><li>El número rojo en Proveedores avisa de pedidos pendientes y pagos que vencen pronto.</li></ol></div>
 <div class="row" style="justify-content:flex-end"><button class="b g" data-a="showtips">Mostrar consejos</button><button class="b" data-a="gclose">¡Listo!</button></div></dialog>
 <dialog id="rd"><h3 style="margin:0">📥 Recibir mercancía</h3>
 <label>Buscar producto</label><div class="row" style="margin:0"><input id="rq" autocomplete="off" placeholder="Nombre o código"><button class="b g" data-a="rscan" title="Escanear">📷</button></div>
@@ -183,6 +186,8 @@ label.ck{display:flex;gap:8px;align-items:center;margin-top:10px}label.ck input{
 <label id="rpl">Precio de venta</label><div data-mf="rpr"></div>
 <div id="rmg" class="al" style="margin:10px 0 0" hidden></div>
 <label>Caducidad de lo que llegó (opcional)</label><input id="rx" type="date"><small id="rxh" class="mu"></small>
+<label class="ck"><input type="checkbox" id="rcr"> Lo dejé a deber al proveedor (a crédito)</label>
+<div id="rcb" hidden><label>Proveedor</label><input id="rsup" list="dlv" autocomplete="off" placeholder="Ej. Sabritas"><label>Pagué ahora (opcional, $)</label><input id="rpg" type="number" inputmode="decimal" min="0" placeholder="0"><label>Fecha límite de pago (opcional)</label><input id="rdu" type="date"><small id="rcn" class="mu"></small></div>
 <p id="re" class="er" hidden></p>
 <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="b g" data-a="rclose">Cancelar</button><button class="b" data-a="rsave">Guardar entrada</button></div></dialog>
 <dialog id="sd"><h3 id="st" style="margin:0"></h3><p id="sn" style="margin:4px 0;font-weight:700"></p>
@@ -191,6 +196,15 @@ label.ck{display:flex;gap:8px;align-items:center;margin-top:10px}label.ck input{
 <small class="mu">Se abre WhatsApp con el mensaje escrito; tú tocas enviar. Sin número, eliges el contacto ahí.</small>
 <label class="ck" id="sckl"><input type="checkbox" id="sck"> Mostrar el ticket después de cada cobro</label>
 <div class="row" style="margin-top:12px;justify-content:flex-end"><button class="b g" data-a="sclose">Cerrar</button><button class="b g" data-a="scopy">📋 Copiar</button><button class="b wsp" data-a="ssend">📲 Enviar por WhatsApp</button></div></dialog>
+<dialog id="vd"><h3 style="margin:0">🚚 Compra a proveedor</h3><p class="mu" style="margin:4px 0 0">Anota lo que te surtieron y todavía no pagas del todo.</p>
+<label>Proveedor</label><input id="vsup" list="dlv" autocomplete="off" placeholder="Ej. Sabritas">
+<label>¿Qué te surtieron? (opcional)</label><input id="vdesc" autocomplete="off" placeholder="Ej. Pedido de botanas">
+<label>Total de la compra</label><div data-mf="vtot"></div>
+<label>Pagué ahora (opcional)</label><div data-mf="vpay"></div>
+<label>Fecha límite de pago (opcional)</label><input id="vdue" type="date">
+<div class="row" style="margin:6px 0 0"><button type="button" class="b g chp" data-a="vdays" data-n="7">En 7 días</button><button type="button" class="b g chp" data-a="vdays" data-n="15">En 15 días</button><button type="button" class="b g chp" data-a="vdays" data-n="30">En 30 días</button><button type="button" class="b g chp" data-a="vdays" data-n="">Quitar</button></div>
+<p id="ve" class="er" hidden></p>
+<div class="row" style="margin-top:14px;justify-content:flex-end"><button class="b g" data-a="vclose">Cancelar</button><button class="b" data-a="vsave">Guardar</button></div></dialog>
 <dialog id="lx"><h3 style="margin:0">📱 Lector a distancia</h3><p class="mu" style="margin:4px 0">En este celular lees el código y aparece en la computadora. Entra con el mismo usuario en los dos.</p>
 <button class="b big" data-a="lxcam">📷 Abrir cámara y enviar códigos</button>
 <form id="lxf"><div class="row"><input id="lxi" inputmode="numeric" autocomplete="off" placeholder="O escribe el código"><button class="b g" type="submit">Enviar</button></div></form>
@@ -205,7 +219,7 @@ let P=[],S=[],A=[],cur=0,tab='venta',editId=null,scanTarget=null;
 const day=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 let D=day(Date.now());
 let AV='cat',AC='',AB='',VC='',HT={};try{HT=JSON.parse(localStorage.getItem('pv_t')||'{}')}catch(e){}
-const TIPS={mas:['🧰','Herramientas de la tienda','Respalda tus datos, revisa quién te debe, haz el corte de caja y arma tu lista de resurtido por proveedor para mandarla por WhatsApp.'],venta:['🛒','Así se cobra','Toca un producto (o escribe o escanea su código y presiona Enter) para agregarlo al ticket. Cambia cantidades con + y −, escribe el efectivo recibido para ver el cambio y toca Cobrar (o Abonar si paga solo una parte). Usa una cuenta por cliente con “➕ Nueva cuenta”. Los productos con ⚖️ se venden por peso: te preguntará cuánto lleva el cliente (kilos o pesos). ¿Algo que no está en el almacén? Usa “Venta libre”.'],alm:['📦','Así se maneja el almacén','Con “Nuevo producto” registras uno (categoría y marca son opcionales). Escribe un código y Enter para sumar existencias, o usa la cámara. Naranja es por agotarse y rojo es agotado. Cambia entre catálogo y tabla con el botón turquesa.'],hoy:['📊','Así se leen tus números','Arriba ves lo vendido y la ganancia del día. Abre “Ganancia por producto” para ver qué te deja más. Si te equivocaste en una venta, toca Anular y las existencias regresan solas. Cambia la fecha para ver otros días.']};
+const TIPS={mas:['🧰','Herramientas de la tienda','Respalda tus datos, revisa quién te debe, haz el corte de caja y arma tu lista de resurtido por proveedor para mandarla por WhatsApp.'],venta:['🛒','Así se cobra','Toca un producto (o escribe o escanea su código y presiona Enter) para agregarlo al ticket. Cambia cantidades con + y −, escribe el efectivo recibido para ver el cambio y toca Cobrar (o Abonar si paga solo una parte). Usa una cuenta por cliente con “➕ Nueva cuenta”. Los productos con ⚖️ se venden por peso: te preguntará cuánto lleva el cliente (kilos o pesos). ¿Algo que no está en el almacén? Usa “Venta libre”.'],alm:['📦','Así se maneja el almacén','Con “Nuevo producto” registras uno (categoría y marca son opcionales). Escribe un código y Enter para sumar existencias, o usa la cámara. Naranja es por agotarse y rojo es agotado. Cambia entre catálogo y tabla con el botón turquesa.'],hoy:['📊','Así se leen tus números','Arriba ves lo vendido y la ganancia del día. Abre “Ganancia por producto” para ver qué te deja más. Si te equivocaste en una venta, toca Anular y las existencias regresan solas. Cambia la fecha para ver otros días.'],prov:['🚚','Cuentas con tus proveedores','Arriba ves lo que ya toca pedir según tus existencias, separado por proveedor, con el mensaje de WhatsApp listo. Abajo, lo que les debes: toca Abonar o Pagar todo. El número rojo avisa de pedidos pendientes y pagos por vencer. Si te surten a crédito, márcalo al recibir la mercancía.']};
 function tipDraw(){const t=TIPS[tab];$('#tp').innerHTML=HT[tab]?'':`<div class="tip"><span style="font-size:30px">${t[0]}</span><div><b>${t[1]}</b><p>${t[2]}</p></div><button data-a="hidetip" title="Ocultar este consejo">Entendido ✕</button></div>`}
 const uniq=k=>[...new Set(P.map(p=>p[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
 const m=n=>'$'+(+n||0).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -222,11 +236,13 @@ if(!Array.isArray(DB))DB=[];
 const CF0={shop:'',margin:20,days:7,ticket:true};
 let CF={...CF0},SP={},R=[];try{CF={...CF0,...JSON.parse(localStorage.getItem('pv_c')||'{}')};SP=JSON.parse(localStorage.getItem('pv_sp')||'{}');R=JSON.parse(localStorage.getItem('pv_r')||'[]')}catch(e){}
 if(!Array.isArray(R))R=[];
+let V=[];try{V=JSON.parse(localStorage.getItem('pv_v')||'[]')}catch(e){}
+if(!Array.isArray(V))V=[];V=V.filter(v=>v&&v.id);V.forEach(v=>{if(!Array.isArray(v.abonos))v.abonos=[]});
 const bal=c=>Math.round(c.movs.reduce((x,k)=>x+(k.type==='cargo'?k.amt:-k.amt),0)*100)/100;
 const paidOf=a=>(a.abonos||[]).reduce((x,b)=>x+b.amt,0);
 const totOf=a=>a.items.reduce((x,c)=>x+Math.round(c.price*c.qty*100)/100,0);
 const other=pid=>A.reduce((n,a,i)=>i===cur?n:n+a.items.filter(c=>c.pid===pid).reduce((x,c)=>x+c.qty,0),0);
-function save(){try{localStorage.setItem('pv_p',JSON.stringify(P));localStorage.setItem('pv_s',JSON.stringify(S));localStorage.setItem('pv_a',JSON.stringify(A));localStorage.setItem('pv_d',JSON.stringify(DB));localStorage.setItem('pv_c',JSON.stringify(CF));localStorage.setItem('pv_sp',JSON.stringify(SP));localStorage.setItem('pv_r',JSON.stringify(R))}catch(e){}if(window.cloudPush)window.cloudPush();}
+function save(){try{localStorage.setItem('pv_p',JSON.stringify(P));localStorage.setItem('pv_s',JSON.stringify(S));localStorage.setItem('pv_a',JSON.stringify(A));localStorage.setItem('pv_d',JSON.stringify(DB));localStorage.setItem('pv_c',JSON.stringify(CF));localStorage.setItem('pv_sp',JSON.stringify(SP));localStorage.setItem('pv_r',JSON.stringify(R));localStorage.setItem('pv_v',JSON.stringify(V))}catch(e){}if(window.cloudPush)window.cloudPush();}
 function toast(t,c){const d=document.createElement('div');d.textContent=t;if(c)d.className=c;const h=topDlg()||document.body,box=$('#toast');if(box.parentNode!==h)h.appendChild(box);box.appendChild(d);setTimeout(()=>d.remove(),c?4500:2200)}
 const low=()=>P.filter(p=>p.stock<=p.min);
 const byCode=c=>P.find(p=>p.code&&p.code===c);
@@ -255,7 +271,7 @@ document.addEventListener('focusin',e=>{const t=e.target;if(t.matches&&t.matches
 function render(){
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
  const n=new Set([...low(),...expiring()]).size;$('#bd').textContent=n;$('#bd').hidden=!n;
- ({venta:vVenta,alm:vAlm,hoy:vHoy,mas:vMas})[tab]();tipDraw();
+ bpUpd();({venta:vVenta,alm:vAlm,hoy:vHoy,prov:vProv,mas:vMas})[tab]();tipDraw();
 }
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;render()}};
 
@@ -270,8 +286,8 @@ function vVenta(){
  $('#cam').onclick=()=>{$('#sl').innerHTML='Apunta al código. Cada lectura se suma a <b>'+esc(A[cur].name)+'</b>.';scan(c=>{const p=byCode(c);if(p){const q0=cart.reduce((x,k)=>x+k.qty,0);if(p.unit==='kg')stopScan();addCart(p.id);const q1=cart.reduce((x,k)=>x+k.qty,0);slInfo(p.unit!=='kg'&&q1===q0?'⚠️ Sin existencias de '+esc(dn(p)):'✅ '+esc(dn(p)))}else{slInfo('❌ Código '+esc(c)+' no está en el almacén<br><button class="b" data-a="regcode" data-c="'+esc(c)+'" style="margin-top:6px">➕ Registrarlo</button>');navigator.vibrate&&navigator.vibrate([80,60,80])}},true)};
 }
 function slInfo(h){$('#sl').innerHTML=h+'<div style="opacity:.85;margin-top:4px;font-size:15px">'+esc(A[cur].name)+': '+m(total())+' · '+cart.length+' producto'+(cart.length===1?'':'s')+'</div>'}
-function expData(){const b=new Blob([JSON.stringify({v:2,ts:Date.now(),P,S,A,DB,CF,SP,R})],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='respaldo-punto-de-venta-'+day(Date.now())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);toast('Respaldo descargado')}
-function impData(f){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!Array.isArray(o.P)||!Array.isArray(o.S))throw 0;if(!confirm('Esto reemplaza TODO lo que hay en la nube, en todos tus equipos, por el respaldo. ¿Continuar?'))return;P=o.P;S=o.S;A=(o.A||[]).length?o.A:[newAcc()];A.forEach(a=>{if(!Array.isArray(a.abonos))a.abonos=[]});DB=o.DB||[];CF={...CF0,...(o.CF||{})};SP=o.SP||{};R=o.R||[];cur=0;save();toast('Respaldo restaurado');render()}catch(e){toast('Ese archivo no es un respaldo válido','er')}};r.readAsText(f)}
+function expData(){const b=new Blob([JSON.stringify({v:2,ts:Date.now(),P,S,A,DB,CF,SP,R,V})],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='respaldo-punto-de-venta-'+day(Date.now())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);toast('Respaldo descargado')}
+function impData(f){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!Array.isArray(o.P)||!Array.isArray(o.S))throw 0;if(!confirm('Esto reemplaza TODO lo que hay en la nube, en todos tus equipos, por el respaldo. ¿Continuar?'))return;P=o.P;S=o.S;A=(o.A||[]).length?o.A:[newAcc()];A.forEach(a=>{if(!Array.isArray(a.abonos))a.abonos=[]});DB=o.DB||[];CF={...CF0,...(o.CF||{})};SP=o.SP||{};R=o.R||[];V=Array.isArray(o.V)?o.V:[];V.forEach(v=>{if(!Array.isArray(v.abonos))v.abonos=[]});cur=0;save();toast('Respaldo restaurado');render()}catch(e){toast('Ese archivo no es un respaldo válido','er')}};r.readAsText(f)}
 function dAbono(id){const c=DB.find(x=>x.id===id);if(!c)return;const v=parseFloat((prompt('¿Cuánto abona '+c.name+'? Debe '+m(bal(c)),'')||'').replace(',','.'));if(!(v>0))return;const x=Math.round(Math.min(v,bal(c))*100)/100;c.movs.push({ts:Date.now(),type:'abono',amt:x});save();toast('Abono de '+m(x)+(v>x?' (era todo lo que debía)':''));render()}
 function resGrp(){const g={};P.filter(p=>p.stock<=p.min).forEach(p=>(g[p.prv||'Sin proveedor']=g[p.prv||'Sin proveedor']||[]).push(p));return g}
 function vMas(){
@@ -463,13 +479,48 @@ function supplierOrder(k){const L=(resGrp()[k]||[]).map(p=>[p,+(RQ[p.id]??sugQ(p
  const real=k!=='Sin proveedor';
  openSend({title:'Pedido'+(real?' a '+k:''),text:'*Pedido'+(CF.shop?' de '+CF.shop:'')+'*\n'+L.map(([p,q])=>'- '+(p.unit==='kg'?fq(q)+' kg':q+' pz')+' · '+dn(p)).join('\n')+'\n\n¡Gracias!',tel:real?SP[k]||'':'',onTel:real?t=>{SP[k]=t;save()}:null})}
 
+/* ---------- PROVEEDORES ---------- */
+const owe=v=>Math.round((v.total-v.abonos.reduce((x,b)=>x+b.amt,0))*100)/100;
+const dueIn=v=>v.due?Math.round((new Date(v.due+'T00:00')-new Date(day(Date.now())+'T00:00'))/864e5):null;
+const supOwe=l=>Math.round(l.reduce((x,v)=>x+owe(v),0)*100)/100;
+const canon=n=>{const k=norm(n);return [...uniq('prv'),...V.map(v=>v.sup)].find(x=>norm(x)===k)||String(n||'').trim()};
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return day(d.getTime())};
+function supDebts(){const g={};V.filter(v=>owe(v)>0.004).forEach(v=>(g[v.sup]=g[v.sup]||[]).push(v));Object.values(g).forEach(l=>l.sort((a,b)=>a.ts-b.ts));return g}
+const urg=l=>Math.min(...l.map(v=>v.due?dueIn(v):99999));
+function provAlerts(){const n=new Set(Object.keys(resGrp()).filter(k=>k!=='Sin proveedor')),dg=supDebts();Object.keys(dg).forEach(k=>{if(urg(dg[k])<=3)n.add(k)});return n.size}
+function bpUpd(){const n=provAlerts(),e=$('#bp');if(!e)return;e.textContent=n;e.hidden=!n}
+function dueTag(v){const d=dueIn(v);if(d===null)return'<span class="mu">sin fecha límite</span>';if(d<0)return`<span class="er">venció hace ${-d} ${d===-1?'día':'días'}</span>`;if(d===0)return'<span class="wa">vence hoy</span>';if(d<=3)return`<span class="wa">vence en ${d} ${d===1?'día':'días'}</span>`;return`<span class="mu">vence ${fdate(v.due)}</span>`}
+const fshort=ts=>new Date(ts).toLocaleDateString('es-MX',{day:'numeric',month:'short'});
+function vProv(){
+ const dg=supDebts(),g=resGrp(),dk=Object.keys(dg).sort((a,b)=>urg(dg[a])-urg(dg[b])||supOwe(dg[b])-supOwe(dg[a]));
+ const owed=dk.reduce((x,k)=>x+supOwe(dg[k]),0),lateAmt=Object.values(dg).flat().filter(v=>dueIn(v)!==null&&dueIn(v)<0).reduce((x,v)=>x+owe(v),0);
+ const gk=Object.keys(g).sort((a,b)=>a==='Sin proveedor'?1:b==='Sin proveedor'?-1:a.localeCompare(b,'es')),nProd=Object.values(g).flat().length,nSup=gk.filter(k=>k!=='Sin proveedor').length;
+ const done=V.filter(v=>owe(v)<=0.004).sort((a,b)=>b.ts-a.ts).slice(0,10);
+ const ord=gk.length?gk.map(k=>`<div class="sec"><b>🚚 ${esc(k)}</b>${dg[k]?` <span class="pill er2">Le debes ${m(supOwe(dg[k]))}</span>`:''}</div>`+g[k].map(p=>`<div class="li"><div><b>${esc(dn(p))}</b><small style="display:block" class="${sc(p)}">${p.stock<=0?'Agotado':'Quedan '+fs(p)} · tu aviso es en ${fq(p.min)}</small></div><span class="mu">pedir ${fq(RQ[p.id]??sugQ(p))}</span>${k==='Sin proveedor'?`<button class="b g sm" data-a="edit" data-id="${p.id}">Poner proveedor</button>`:''}<button class="b g sm" data-a="rcv" data-id="${p.id}" title="Registrar lo que llegó">📥</button></div>`).join('')+(k==='Sin proveedor'?'':`<div class="row"><button class="b wsp" data-a="pvorder" data-k="${esc(k)}">📲 Pedir a ${esc(k)}</button></div>`)).join(''):'<p class="mu">Todo tu inventario está bien por ahora. Cuando algo llegue a su mínimo, aparecerá aquí con su proveedor.</p>';
+ const pay=dk.length?dk.map(k=>{const l=dg[k];return `<div class="sale"><div class="h"><b>🚚 ${esc(k)} · ${m(supOwe(l))}</b><span><button class="b" data-a="vabono" data-k="${esc(k)}">Abonar</button> <button class="b g" data-a="vpaid" data-k="${esc(k)}">Pagar todo</button></span></div>`+l.map(v=>`<div class="li"><div><small style="display:block">${fshort(v.ts)} · ${esc(v.desc||'Compra')} · total ${m(v.total)}${owe(v)<v.total-0.004?' · abonado '+m(v.total-owe(v)):''}</small><b>Debes ${m(owe(v))}</b> · ${dueTag(v)}</div><button class="b g sm" data-a="vdel" data-id="${v.id}" title="Quitar esta compra">Quitar</button></div>`).join('')+`</div>`}).join(''):'<p class="mu">No le debes nada a nadie. Si te surten a crédito, toca “Registrar compra a crédito” o márcalo al recibir mercancía.</p>';
+ const hist=done.length?`<details class="card"><summary>✅ Compras ya pagadas</summary>${done.map(v=>`<div class="li"><div><b>${esc(v.sup)}</b> · ${esc(v.desc||'Compra')}<small style="display:block">${fshort(v.ts)} · ${m(v.total)}</small></div><button class="b g sm" data-a="vdel" data-id="${v.id}">Quitar</button></div>`).join('')}</details>`:'';
+ $('#v').innerHTML=`<div class="st"><div>Total que debo<b>${m(owed)}</b></div><div>Pagos vencidos<b>${m(lateAmt)}</b></div><div>Proveedores por pedir<b>${nSup}</b></div><div>Productos por pedir<b>${nProd}</b></div></div>
+ <details class="card" open><summary>📦 Hay que pedir${nProd?' · '+nProd+(nProd===1?' producto':' productos'):''}</summary>${nProd?'<small class="mu">Según tus existencias y el aviso de cada producto. Podrás cambiar el mensaje antes de mandarlo.</small>':''}${ord}</details>
+ <details class="card" open><summary>💳 Por pagar · ${m(owed)}</summary><div class="row"><button class="b" data-a="vnew" style="flex:1 1 100%">➕ Registrar compra a crédito</button></div>${pay}</details>${hist}`}
+function openVd(k){$('#vsup').value=k||'';$('#vdesc').value='';setM('vtot','');setM('vpay','');$('#vdue').value='';$('#ve').hidden=true;
+ $('#dlv').innerHTML=[...new Set([...uniq('prv'),...V.map(v=>v.sup)])].map(x=>`<option value="${esc(x)}">`).join('');$('#vd').showModal();$('#vd').scrollTop=0}
+function vSave(){const er=t=>{$('#ve').textContent=t;$('#ve').hidden=false},sup=canon($('#vsup').value),tot=getM('vtot'),paid=emptyM('vpay')?0:getM('vpay');
+ if(!sup)return er('Escribe el nombre del proveedor.');
+ if(!(tot>0))return er('Escribe el total de la compra.');
+ if(paid>=tot-0.004)return er('Lo que pagaste ahora debe ser menos que el total. Si ya lo pagaste todo, no hace falta registrarla.');
+ V.push({id:uid(),sup,ts:Date.now(),desc:$('#vdesc').value.trim().slice(0,60),total:tot,due:$('#vdue').value,abonos:paid>0?[{ts:Date.now(),amt:paid}]:[]});
+ save();$('#vd').close();toast('Anotado: le debes '+m(tot-paid)+' a '+sup);render()}
+function payTo(k,amt){let r=Math.round(amt*100)/100;for(const v of (supDebts()[k]||[])){if(r<=0.004)break;const x=Math.min(r,owe(v));v.abonos.push({ts:Date.now(),amt:x});r=Math.round((r-x)*100)/100}save()}
+function vAbono(k){const l=supDebts()[k];if(!l)return;const d=supOwe(l),v=parseFloat((prompt('¿Cuánto le abonas a '+k+'? Le debes '+m(d),'')||'').replace(',','.'));if(!(v>0))return;const x=Math.round(Math.min(v,d)*100)/100;payTo(k,x);toast('Abono de '+m(x)+' a '+k+(x>=d-0.004?'. ¡Quedaste a mano!':''));render()}
+
 /* ---------- RECIBIR MERCANCÍA ---------- */
+const rTotal=()=>{const t=+$('#rt').value,n=+$('#rn').value;return t>0?Math.round(t*100)/100:Math.round(n*getM('rco')*100)/100};
 const margin=(c,pr)=>pr>0?(pr-c)/pr*100:0;
 const sugPrice=c=>Math.ceil(c/(1-CF.margin/100)*2-1e-9)/2;
 const rProd=()=>P.find(p=>p.id===$('#rp').value);
 function rFill(sel){const t=norm($('#rq').value),L=P.filter(p=>!t||t.split(' ').every(x=>norm(dn(p)).includes(x))||(p.code||'')===t).sort((a,b)=>dn(a).localeCompare(dn(b),'es'));
  $('#rp').innerHTML=L.length?(L.length>1&&!sel?'<option value="">Elige… ('+L.length+')</option>':'')+L.map(p=>`<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(dn(p))}</option>`).join(''):'<option value="">Sin resultados</option>';rPick()}
-function rPick(){const p=rProd(),k=p&&p.unit==='kg';$('#rn').value=$('#rt').value=$('#rx').value='';$('#re').hidden=true;
+function rPick(){const p=rProd(),k=p&&p.unit==='kg';$('#rn').value=$('#rt').value=$('#rx').value='';$('#re').hidden=true;$('#rcr').checked=false;$('#rcb').hidden=true;$('#rpg').value=$('#rdu').value='';
  $('#rql').textContent=k?'¿Cuántos kilos entraron?':'¿Cuántas piezas entraron?';$('#rcl').textContent=k?'Costo por kilo':'Costo por pieza';$('#rpl').textContent=k?'Precio de venta por kilo':'Precio de venta';
  $('#rinfo').textContent=p?'Ahora hay '+fs(p)+' · costo '+m(p.cost)+' · precio '+m(p.price):'';setM('rco',p?p.cost:'');setM('rpr',p?p.price:'');rCheck()}
 function rCheck(){const p=rProd(),el=$('#rmg'),h=$('#rxh');h.textContent='';if(!p){el.hidden=true;return}
@@ -486,15 +537,17 @@ function rSave(){const p=rProd(),er=t=>{$('#re').textContent=t;$('#re').hidden=f
  if(!k&&!Number.isInteger(n))return er('Las piezas deben ser un número entero.');
  if(emptyM('rco'))return er('Escribe el costo.');
  if(emptyM('rpr'))return er('Escribe el precio de venta.');
+ let cr=null;if($('#rcr').checked){const sup=canon($('#rsup').value),tot=rTotal(),paid=Math.max(0,+$('#rpg').value||0);if(!sup)return er('Escribe el proveedor al que le quedaste a deber.');if(!(paid<tot-0.004))return er('Lo que pagaste ahora debe ser menos que el total ('+m(tot)+').');cr={sup,tot,paid:Math.round(paid*100)/100,due:$('#rdu').value}}
  const c=getM('rco'),pr=getM('rpr'),x=$('#rx').value,prev={cost:p.cost,price:p.price,exp:p.exp||''},had=p.stock>0;
  if(!had)p.exp=x;else if(x&&(!p.exp||x<p.exp))p.exp=x;
  p.stock=r3(p.stock+n);p.cost=c;p.price=pr;
- R.push({id:uid(),ts:Date.now(),pid:p.id,name:dn(p),unit:p.unit,qty:n,cost:c,prev});if(R.length>300)R=R.slice(-300);
- delete RQ[p.id];save();$('#rd').close();render();toast(dn(p)+': entraron '+(k?fq(n)+' kg':n)+' (ahora '+fs(p)+')');
+ const vid=cr?uid():null;if(cr){V.push({id:vid,sup:cr.sup,ts:Date.now(),desc:dn(p)+' × '+(k?fq(n)+' kg':n),total:cr.tot,due:cr.due||'',abonos:cr.paid>0?[{ts:Date.now(),amt:cr.paid}]:[]});if(!p.prv)p.prv=cr.sup}
+ R.push({id:uid(),ts:Date.now(),pid:p.id,name:dn(p),unit:p.unit,qty:n,cost:c,prev,...(vid?{vid,vn:cr.paid>0?1:0}:{})});if(R.length>300)R=R.slice(-300);
+ delete RQ[p.id];if(cr)setTimeout(()=>toast('Quedaste a deber '+m(cr.tot-cr.paid)+' a '+cr.sup,'wa'),600);save();$('#rd').close();render();toast(dn(p)+': entraron '+(k?fq(n)+' kg':n)+' (ahora '+fs(p)+')');
  if(margin(c,pr)<CF.margin-1e-9)toast(dn(p)+': ganancia de '+margin(c,pr).toFixed(0)+'%, revisa el precio','wa')}
 function recHtml(){const L=R.slice(-15).reverse(),seen=new Set();
  return `<details class="card"><summary>📥 Entradas de mercancía</summary>${L.length?L.map(x=>{const first=!seen.has(x.pid)&&P.some(p=>p.id===x.pid);seen.add(x.pid);return `<div class="li"><div><b>${esc(x.name)}</b><small style="display:block">${new Date(x.ts).toLocaleDateString('es-MX',{day:'numeric',month:'short'})} · +${x.unit==='kg'?fq(x.qty)+' kg':x.qty} · costo ${m(x.cost)}${x.cost!==x.prev.cost?' (antes '+m(x.prev.cost)+')':''}</small></div>${first?`<button class="b g sm" data-a="rundo" data-id="${x.id}">Deshacer</button>`:''}</div>`}).join(''):'<p class="mu">Aún no registras entradas. Usa “Recibir mercancía” en Almacén.</p>'}</details>`}
-function rUndo(id){const x=R.find(r=>r.id===id),p=x&&P.find(q=>q.id===x.pid);if(!p)return;p.stock=Math.max(0,r3(p.stock-x.qty));p.cost=x.prev.cost;p.price=x.prev.price;p.exp=x.prev.exp;R=R.filter(r=>r.id!==id);save();toast('Entrada deshecha');render()}
+function rUndo(id){const x=R.find(r=>r.id===id),p=x&&P.find(q=>q.id===x.pid);if(!p)return;p.stock=Math.max(0,r3(p.stock-x.qty));p.cost=x.prev.cost;p.price=x.prev.price;p.exp=x.prev.exp;R=R.filter(r=>r.id!==id);let nota='';const v=x.vid&&V.find(q=>q.id===x.vid);if(v){if(v.abonos.length<=(x.vn||0)){V=V.filter(q=>q.id!==v.id);nota=' y se quitó la deuda con '+v.sup}else nota='. La deuda con '+v.sup+' sigue porque ya tiene abonos: revísala en Proveedores'}save();toast('Entrada deshecha'+nota);render()}
 
 /* ---------- AJUSTES ---------- */
 function cfgHtml(){return `<details class="card"><summary>⚙️ Ajustes de avisos y ticket</summary><label class="mu">Nombre de tu tienda (sale en los mensajes)</label><div class="row"><input id="cshop" value="${esc(CF.shop)}" placeholder="Ej. Abarrotes Lupita"></div><label class="mu">Avisar si la ganancia es menor a (% del precio de venta)</label><div class="row"><input id="cmar" type="number" inputmode="numeric" min="0" max="90" value="${CF.margin}"></div><label class="mu">Avisar caducidad con estos días de anticipación</label><div class="row"><input id="cday" type="number" inputmode="numeric" min="0" value="${CF.days}"></div><label class="ck"><input type="checkbox" id="ctk" ${CF.ticket?'checked':''}> Mostrar el ticket después de cada cobro</label></details>`}
@@ -539,6 +592,14 @@ function extra(a,b,id){
  else if(a==='gores'){tab='mas';openRes=true;render();$('#res').scrollIntoView()}
  else if(a==='sporder')supplierOrder(resKeys[+b.dataset.k]);
  else if(a==='remind')remind(id);
+ else if(a==='pvorder')supplierOrder(b.dataset.k);
+ else if(a==='vnew')openVd('');
+ else if(a==='vclose')$('#vd').close();
+ else if(a==='vsave')vSave();
+ else if(a==='vdays')$('#vdue').value=b.dataset.n?addDays(+b.dataset.n):'';
+ else if(a==='vabono')vAbono(b.dataset.k);
+ else if(a==='vpaid'){const k=b.dataset.k,l=supDebts()[k];if(l&&confirmTwice(b,'¿Seguro? '+m(supOwe(l)))){payTo(k,supOwe(l));toast('Pagado: quedaste a mano con '+k);render()}}
+ else if(a==='vdel'){if(confirmTwice(b,'¿Seguro?')){V=V.filter(v=>v.id!==id);save();toast('Compra quitada');render()}}
  else if(a==='ticket')openTicket(id);
  else if(a==='ssend')sSend();
  else if(a==='scopy')sCopy();
@@ -576,6 +637,9 @@ document.querySelectorAll('[data-mf]').forEach(e=>e.outerHTML=mfHtml(e.dataset.m
 $('#rq').oninput=()=>rFill();$('#rp').onchange=rPick;$('#rx').onchange=rCheck;
 $('#rn').oninput=$('#rt').oninput=()=>{const t=+$('#rt').value,n=+$('#rn').value;if(t>0&&n>0)setM('rco',Math.round(t/n*100)/100);rCheck()};
 $('#rd').addEventListener('input',e=>{if(e.target.closest('.mfw'))rCheck()});
+function rcUpd(){if(!$('#rcr').checked){return}const t=rTotal(),pg=Math.max(0,+$('#rpg').value||0);$('#rcn').textContent=t>0?'Total del pedido '+m(t)+(pg>0?' · pagas '+m(pg)+' · debes '+m(Math.max(0,t-pg)):' · debes '+m(t)):'Escribe cuánto entró y el costo para calcular lo que debes.'}
+$('#rd').addEventListener('input',rcUpd);
+$('#rcr').onchange=()=>{const on=$('#rcr').checked;$('#rcb').hidden=!on;if(on){const p=rProd();if(!$('#rsup').value)$('#rsup').value=p&&p.prv||'';$('#dlv').innerHTML=[...new Set([...uniq('prv'),...V.map(v=>v.sup)])].map(x=>`<option value="${esc(x)}">`).join('')}rcUpd()};
 $('#sck').onchange=e=>{CF.ticket=e.target.checked;save();const c=$('#ctk');if(c)c.checked=CF.ticket};
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>document.body.appendChild($('#toast'))));
 render();
@@ -609,7 +673,7 @@ function cloudPush(){
  Object.keys(sent.ventas).forEach(id=>{if(!now[id]){const d=sent.ventas[id].d;(days[d]=days[d]||{})[id]=firebase.firestore.FieldValue.delete()}});
  sent.ventas=now;
  Object.keys(days).forEach(d=>ROOT.collection('ventas').doc(d).set({items:days[d]},{merge:true}).catch(syncFail));
- const c={CF,SP,FD},j=stable(c);if(j!==sent.meta){sent.meta=j;ROOT.collection('meta').doc('cfg').set(clean(c)).catch(syncFail)}
+ const c={CF,SP,FD,V},j=stable(c);if(j!==sent.meta){sent.meta=j;ROOT.collection('meta').doc('cfg').set(clean(c)).catch(syncFail)}
 }
 
 /* bajar los cambios de la nube */
@@ -619,7 +683,7 @@ function read(n,snap){
  return snap.docs.map(d=>d.data()).sort(n==='entradas'?(a,b)=>a.ts-b.ts:byId)}
 function apply(n,v,first){
  const map=l=>{const o={};l.forEach(x=>o[x.id]=stable(x));return o};
- if(n==='meta'){if(!v)return false;const j=stable(v);if(j===sent.meta)return false;CF={...CF0,...v.CF};SP=v.SP||{};FD=v.FD||{};sent.meta=j;return true}
+ if(n==='meta'){if(!v)return false;const j=stable(v);if(j===sent.meta)return false;CF={...CF0,...v.CF};SP=v.SP||{};FD=v.FD||{};V=Array.isArray(v.V)?v.V:[];V.forEach(x=>{if(!Array.isArray(x.abonos))x.abonos=[]});sent.meta=j;return true}
  if(n==='ventas'){const o={};v.forEach(s=>o[s.id]={j:stable(s),d:day(s.ts)});if(!first&&stable(o)===stable(sent.ventas))return false;S=v;sent.ventas=o;return true}
  const o=map(v);if(!first&&stable(o)===stable(sent[n]))return false;
  if(n==='productos')P=v;else if(n==='deudores')DB=v;else if(n==='entradas')R=v;
@@ -634,7 +698,7 @@ function finishInit(){
  const data={};COLS.forEach(n=>data[n]=read(n,got[n]));
  const empty=!data.meta&&['productos','cuentas','deudores','entradas','ventas'].every(n=>!data[n].length);
  if(empty&&(P.length||S.length||DB.length)&&confirm('La nube está vacía. ¿Subir los datos que hay en este equipo?')){ready=true;save()}
- else{if(!data.meta){CF={...CF0};SP={};FD={}}COLS.forEach(n=>apply(n,data[n],true));ready=true;save()}
+ else{if(!data.meta){CF={...CF0};SP={};FD={};V=[]}COLS.forEach(n=>apply(n,data[n],true));ready=true;save()}
  try{localStorage.setItem('pv_sync','1')}catch(e){}
  $('#login').hidden=true;document.querySelectorAll('header,#tp,#v').forEach(e=>e.inert=false);
  render();listenScans()}
@@ -652,7 +716,7 @@ function stopSync(){ready=false;unsubs.forEach(u=>u());unsubs=[]}
 
 /* redibujar sin borrar lo que se está escribiendo */
 function refresh(){clearTimeout(rrT);rrT=setTimeout(()=>{
- $('#bd').textContent=new Set([...low(),...expiring()]).size;$('#bd').hidden=$('#bd').textContent==='0';
+ $('#bd').textContent=new Set([...low(),...expiring()]).size;$('#bd').hidden=$('#bd').textContent==='0';bpUpd();
  const f=document.activeElement,typing=f&&$('#v').contains(f)&&f.matches('input,select,textarea');
  if(tab==='venta'){const rc=$('#rc'),val=rc?rc.value:'',was=f===rc;drawAl();drawGr();drawCt();const n=$('#rc');if(n&&val){n.value=val;n.oninput()}if(n&&was)n.focus();return}
  if(tab==='alm'){const q=$('#aq').value,fil=$('#af').value;if(typing){drawAl();drawTb();return}render();$('#aq').value=q;$('#af').value=fil;drawTb();return}
